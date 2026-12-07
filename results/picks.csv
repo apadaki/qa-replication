@@ -1510,6 +1510,16 @@ hotpotqa-harrier-640-normalized,base,query-aware,none,0.85,ell_train=4 copies=24
 hotpotqa-harrier-640-normalized,base,query-aware,none,0.9,ell_train=4 copies=2197998,1.42,34,0.90008,118204.7,6.9051,0.90008,17.7785,39.04,2.71,1.0,55,1.0
 hotpotqa-harrier-640-normalized,base,query-aware,none,0.95,ell_train=4 copies=2302664,1.44,79,0.95004,290599.2,16.2888,0.95004,18.0288,39.08,2.76,1.0,56,1.0
 hotpotqa-harrier-640-normalized,base,query-aware,none,0.99,ell_train=4 copies=1360665,1.26,454,0.99001,1360289.9,76.1787,0.99001,15.7759,38.72,2.4,1.0,36,1.0
+hotpotqa-harrier-640-normalized,base,query-aware-cold,3.00,0.5,ell_train=1 copies=4186663,0.8,2,0.50157,8518.1,0.6043,0.50157,10.0184,30.66,1.61,0.0,107,0.41223
+hotpotqa-harrier-640-normalized,base,query-aware-cold,3.00,0.6,ell_train=2 copies=4709996,0.9,5,0.60514,18358.4,1.2017,0.60514,11.2701,35.02,1.75,0.0,90,0.44681
+hotpotqa-harrier-640-normalized,base,query-aware-cold,3.00,0.7,ell_train=2 copies=4971662,0.95,10,0.7052,43172.7,2.5665,0.7052,11.8959,35.12,1.86,0.0,92,0.45563
+hotpotqa-harrier-640-normalized,base,query-aware-cold,3.00,0.8,ell_train=2 copies=5442662,1.04,26,0.80103,145783.1,8.6783,0.80103,13.0223,35.32,2.06,0.0,93,0.46929
+hotpotqa-harrier-640-normalized,base,query-aware-cold,3.00,0.85,ell_train=2 copies=5861328,1.12,56,0.85021,416774.9,24.157,0.85021,14.0236,35.55,2.28,0.0,95,0.47749
+hotpotqa-harrier-640-normalized,base,query-aware-cold,none,0.5,ell_train=1 copies=4186663,0.8,2,0.50157,8518.1,0.6043,0.50157,10.0184,30.66,1.61,0.0,107,0.41223
+hotpotqa-harrier-640-normalized,base,query-aware-cold,none,0.6,ell_train=2 copies=4709996,0.9,5,0.60514,18358.4,1.2017,0.60514,11.2701,35.02,1.75,0.0,90,0.44681
+hotpotqa-harrier-640-normalized,base,query-aware-cold,none,0.7,ell_train=2 copies=4971662,0.95,10,0.7052,43172.7,2.5665,0.7052,11.8959,35.12,1.86,0.0,92,0.45563
+hotpotqa-harrier-640-normalized,base,query-aware-cold,none,0.8,ell_train=2 copies=5442662,1.04,26,0.80103,145783.1,8.6783,0.80103,13.0223,35.32,2.06,0.0,93,0.46929
+hotpotqa-harrier-640-normalized,base,query-aware-cold,none,0.85,ell_train=2 copies=5861328,1.12,56,0.85021,416774.9,24.157,0.85021,14.0236,35.55,2.28,0.0,95,0.47749
 imagenet-align-640-normalized,base,ivf,3.00,0.5,,1.0,41,0.50789,48578.5,2.9102,0.50789,3.0668,28.29,11.41,1.0,1,1.0
 imagenet-align-640-normalized,base,top-r,3.00,0.5,r=2,2.0,30,0.50757,113535.9,7.3298,0.50757,6.1309,47.72,30.35,2.0,2,1.0
 imagenet-align-640-normalized,base,soar,3.00,0.5,lam=2.0,2.0,30,0.51092,93094.3,5.5411,0.51091,6.1309,119.06,19.99,2.0,2,1.0
@@ -2487,21 +2497,21 @@ cqadupstack-lemur-2048-ip,learn,query-aware,none,0.85,ell_train=4 copies=3885766
 cqadupstack-lemur-2048-ip,learn,query-aware,none,0.9,ell_train=4 copies=4800064,11.5,6,0.90121,33674.9,7.944,0.90121,40.1537,182.51,10.93,10.0,96,1.0
 cqadupstack-lemur-2048-ip,learn,query-aware,none,0.95,ell_train=4 copies=8457256,19.5,6,0.95081,66890.9,15.4161,0.95081,68.0831,189.47,17.89,17.0,143,1.0
 cqadupstack-lemur-2048-ip,learn,query-aware,none,0.99,ell_train=4 copies=12343023,28.0,10,0.99044,229555.0,51.3189,0.99044,97.7581,196.88,25.3,25.0,172,1.0
-cqadupstack-lemur-2048-ip,learn,query-aware-cold,3.00,0.5,ell_train=2 copies=1188587,2.6,2,0.5011,2539.4,0.6368,0.5011,9.0822,113.97,1.33,2.0,45,0.75602
-cqadupstack-lemur-2048-ip,learn,query-aware-cold,3.00,0.6,ell_train=4 copies=1325732,2.9,4,0.60102,4493.7,1.2427,0.60102,10.1296,180.05,2.07,2.0,43,0.81653
-cqadupstack-lemur-2048-ip,learn,query-aware-cold,3.00,0.7,ell_train=4 copies=1353161,2.96,8,0.70062,8934.5,2.4299,0.70062,10.339,180.25,2.28,2.0,44,0.82152
-cqadupstack-lemur-2048-ip,learn,query-aware-cold,3.00,0.8,ell_train=4 copies=1353161,2.96,23,0.80089,27025.0,6.5404,0.80089,10.339,180.25,2.28,2.0,44,0.82152
-cqadupstack-lemur-2048-ip,learn,query-aware-cold,3.00,0.85,ell_train=4 copies=1362304,2.98,43,0.85012,55499.2,12.1518,0.85012,10.4089,180.27,2.29,2.0,44,0.82325
-cqadupstack-lemur-2048-ip,learn,query-aware-cold,3.00,0.9,ell_train=4 copies=1371447,3.0,91,0.90054,135150.5,32.0099,0.90054,10.4787,180.3,2.33,2.0,44,0.8248
-cqadupstack-lemur-2048-ip,learn,query-aware-cold,3.00,0.95,ell_train=4 copies=1371447,3.0,254,0.9501,455581.5,108.0153,0.9501,10.4787,180.3,2.33,2.0,44,0.8248
-cqadupstack-lemur-2048-ip,learn,query-aware-cold,none,0.5,ell_train=2 copies=1188587,2.6,2,0.5011,2539.4,0.6368,0.5011,9.0822,113.97,1.33,2.0,45,0.75602
-cqadupstack-lemur-2048-ip,learn,query-aware-cold,none,0.6,ell_train=2 copies=1920026,4.2,2,0.6031,4345.7,1.1268,0.6031,14.6681,114.91,2.27,3.0,58,0.86081
-cqadupstack-lemur-2048-ip,learn,query-aware-cold,none,0.7,ell_train=4 copies=2102885,4.6,4,0.70172,7581.3,2.0199,0.70172,16.0646,198.92,20.95,4.0,55,0.9048
-cqadupstack-lemur-2048-ip,learn,query-aware-cold,none,0.8,ell_train=4 copies=3542905,7.75,4,0.80295,14315.5,3.5739,0.80295,27.0618,201.78,23.8,6.0,77,0.96375
-cqadupstack-lemur-2048-ip,learn,query-aware-cold,none,0.85,ell_train=4 copies=4800064,10.5,4,0.85065,20737.9,5.0045,0.85065,36.6625,204.01,26.03,9.0,94,0.98183
-cqadupstack-lemur-2048-ip,learn,query-aware-cold,none,0.9,ell_train=4 copies=5028639,11.0,6,0.90195,33781.8,7.9256,0.90195,38.4081,204.48,26.51,9.0,96,0.9842
-cqadupstack-lemur-2048-ip,learn,query-aware-cold,none,0.95,ell_train=4 copies=8685831,19.0,6,0.95091,67012.4,15.0996,0.95091,66.3375,211.03,33.05,17.0,144,0.99702
-cqadupstack-lemur-2048-ip,learn,query-aware-cold,none,0.99,ell_train=4 copies=11428725,25.0,12,0.99021,227173.8,50.6309,0.99021,87.2846,215.61,37.64,22.0,170,0.99938
+cqadupstack-lemur-2048-ip,learn,query-aware-cold,3.00,0.5,ell_train=2 copies=1188587,2.6,2,0.5011,2539.4,0.6919,0.5011,9.0822,124.2,1.57,2.0,45,0.75602
+cqadupstack-lemur-2048-ip,learn,query-aware-cold,3.00,0.6,ell_train=4 copies=1325732,2.9,4,0.60102,4493.7,1.2286,0.60102,10.1296,183.77,2.34,2.0,43,0.81653
+cqadupstack-lemur-2048-ip,learn,query-aware-cold,3.00,0.7,ell_train=4 copies=1353161,2.96,8,0.70062,8934.5,2.7718,0.70062,10.339,183.87,2.44,2.0,44,0.82152
+cqadupstack-lemur-2048-ip,learn,query-aware-cold,3.00,0.8,ell_train=4 copies=1353161,2.96,23,0.80089,27025.0,7.8942,0.80089,10.339,183.87,2.44,2.0,44,0.82152
+cqadupstack-lemur-2048-ip,learn,query-aware-cold,3.00,0.85,ell_train=4 copies=1362304,2.98,43,0.85012,55499.2,14.4968,0.85012,10.4089,183.89,2.46,2.0,44,0.82325
+cqadupstack-lemur-2048-ip,learn,query-aware-cold,3.00,0.9,ell_train=4 copies=1371447,3.0,91,0.90054,135150.5,35.1344,0.90054,10.4787,183.92,2.5,2.0,44,0.8248
+cqadupstack-lemur-2048-ip,learn,query-aware-cold,3.00,0.95,ell_train=4 copies=1371447,3.0,254,0.9501,455581.5,106.7843,0.9501,10.4787,183.92,2.5,2.0,44,0.8248
+cqadupstack-lemur-2048-ip,learn,query-aware-cold,none,0.5,ell_train=2 copies=1188587,2.6,2,0.5011,2539.4,0.6919,0.5011,9.0822,124.2,1.57,2.0,45,0.75602
+cqadupstack-lemur-2048-ip,learn,query-aware-cold,none,0.6,ell_train=2 copies=1920025,4.2,2,0.6031,4345.7,1.1558,0.6031,14.6681,125.24,2.61,3.0,58,0.86081
+cqadupstack-lemur-2048-ip,learn,query-aware-cold,none,0.7,ell_train=4 copies=2102885,4.6,4,0.70172,7581.3,1.8134,0.70172,16.0646,185.6,4.17,4.0,55,0.9048
+cqadupstack-lemur-2048-ip,learn,query-aware-cold,none,0.8,ell_train=4 copies=3542904,7.75,4,0.80295,14315.5,4.0281,0.80295,27.0618,188.94,7.51,6.0,77,0.96375
+cqadupstack-lemur-2048-ip,learn,query-aware-cold,none,0.85,ell_train=4 copies=4800064,10.5,4,0.85065,20737.9,4.8109,0.85065,36.6625,191.48,10.05,9.0,94,0.98183
+cqadupstack-lemur-2048-ip,learn,query-aware-cold,none,0.9,ell_train=4 copies=5028639,11.0,6,0.90195,33781.8,8.8604,0.90195,38.4081,192.0,10.58,9.0,96,0.9842
+cqadupstack-lemur-2048-ip,learn,query-aware-cold,none,0.95,ell_train=4 copies=8685831,19.0,6,0.95091,67012.4,16.7918,0.95091,66.3375,200.0,18.57,17.0,144,0.99702
+cqadupstack-lemur-2048-ip,learn,query-aware-cold,none,0.99,ell_train=4 copies=11428725,25.0,12,0.99021,227173.8,54.8997,0.99021,87.2846,205.55,24.12,22.0,170,0.99938
 cqadupstack-muvera-5120-ip,learn,ivf,3.00,0.5,,1.0,315,0.50195,103534.4,61.6954,0.50195,8.7357,99.28,70.55,1.0,1,1.0
 cqadupstack-muvera-5120-ip,learn,top-r,3.00,0.5,r=2,2.0,223,0.50042,87125.1,49.9386,0.50042,17.4586,59.25,30.56,2.0,2,1.0
 cqadupstack-muvera-5120-ip,learn,soar,3.00,0.5,lam=2.0,2.0,59,0.50154,18884.1,24.4103,0.50154,17.4586,206.99,9.24,2.0,2,1.0

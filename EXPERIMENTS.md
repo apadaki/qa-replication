@@ -16,6 +16,7 @@ finished dataset into CSV files in `results/`:
 | file | rows |
 |---|---|
 | `points.csv` | each baseline's cheapest configuration of size ≤ 3 and query-aware IVF's under each size cap up to 3, at recall 0.9, timed |
+| `configs.csv` | every baseline configuration at its cheapest ℓ reaching recall 0.9 (exact, not timed) |
 | `curves.csv` | each method's recall-candidates frontier within a size cap of 2x or 3x |
 | `train_test.csv` | query-aware training against test recall |
 | `lines.csv` | query-aware IVF under every size cap, warm and cold start, with no upper cap |
@@ -24,7 +25,7 @@ finished dataset into CSV files in `results/`:
 | `learn_size.csv` | query-aware IVF with a fraction of the learning queries |
 
 The first round (2026-12-05/06) measured sizes up to 3x. The second round
-(started 2026-12-06) adds everything from "No size cap" on below; the first
+(2026-12-06/07) adds everything from "No size cap" on below; the first
 round's files are kept in `/mnt/data/ivf_proj/qa-replication-results-v1/`.
 Its baselines (`"format": 2`) reproduce the first round's. Its query-aware
 files are `"format": 3`, which fixes two things in the first round and in the
@@ -252,7 +253,8 @@ can be found by no query. Size = copies / n, so sizes below 1 exist; the size
 grid starts at 0.05. Everything else (picks, timing) is as for the warm start.
 Writes `query_aware_cold.json`. On the inner-product datasets yi and llama
 the test queries' neighbours concentrate on few base vectors, and a cold-start
-index storing a fraction of the vectors reaches recall 0.9.
+index storing a fraction of the vectors reaches recall 0.9. On hotpotqa no
+cold-start size reaches recall 0.9, with any of the three centroid sources.
 
 ## Split learning-set centroids (OOD datasets)
 
@@ -284,7 +286,9 @@ solver: the upper one by weak duality, the lower one by evaluating a
 feasible mix of the final bracket's solutions; the search stops when they
 agree to 1e-9. Coverage is the fraction of the demand pairs covered;
 greedy / LP is a lower bound on the greedy's approximation ratio. Writes
-`lp.json` (and `lp_cold.json` for the cold start). Unlike the paper, the
+`lp.json` (and `lp_cold.json` for the cold start). A pick with no copies
+(laion and imagenet-align, base-vector centroids, warm start) spends nothing
+and is skipped. Unlike the paper, the
 picks are those of this replication's size caps on each centroid source,
 not one index per dataset at the paper's α.
 
