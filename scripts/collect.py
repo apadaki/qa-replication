@@ -11,8 +11,9 @@ results/learn-centroids/<dataset>/) and writes to results/:
                   reaching recall@100 >= 0.9 (exact candidates, not timed)
   curves.csv      each method's recall-candidates frontier over all its
                   configurations of at most CAPS entries per vector
-  train_test.csv  query-aware training recall against test recall at
-                  ell = ell_train, by size up to 3
+  train_test.csv  query-aware training recall and candidates against test
+                  recall and candidates at ell = ell_train, by size up to 3
+                  (training candidates from scripts/train_test.py)
   lines.csv       query-aware IVF's cheapest configuration at recall 0.9 under
                   every size cap, from vanilla IVF (start home) and from an
                   empty index (start empty), up to the size of its cheapest
@@ -112,11 +113,14 @@ def curves(base, qa):
     return out
 
 
-def train_test(qa):
+def train_test(qa, cost=None):
+    train = {(c["ell_train"], c["copies"]): c["train_candidates"] for c in cost["rows"]} if cost else {}
     return [dict(**key(qa), ell_train=run["params"]["ell_train"],
                  size=round(run["entries_per_vector"], 2),
                  train_recall=round(run["train_recall"], 5),
-                 test_recall=round(run["rows"][0]["recall"], 5))
+                 test_recall=round(run["rows"][0]["recall"], 5),
+                 train_candidates=r(train.get((run["params"]["ell_train"], run["params"]["copies"])), 1),
+                 test_candidates=round(run["rows"][0]["entries"], 1))
             for run in qa["runs"]
             if run["entries_per_vector"] <= MAX_SIZE + 1e-9
             and round(run["entries_per_vector"] * 100) % 10 == 0]    # sizes 1.0, 1.1, ...
@@ -218,7 +222,7 @@ def main():
         tables["points"] += points(base, qa)
         tables["configs"] += configs(base)
         tables["curves"] += curves(base, qa)
-        tables["train_test"] += train_test(qa)
+        tables["train_test"] += train_test(qa, load(os.path.join(folder, "train_test.json")))
         for q in (qa, cold):
             if q:
                 tables["lines"] += lines(q)

@@ -18,7 +18,7 @@ finished dataset into CSV files in `results/`:
 | `points.csv` | each baseline's cheapest configuration of size ≤ 3 and query-aware IVF's under each size cap up to 3, at recall 0.9, timed |
 | `configs.csv` | every baseline configuration at its cheapest ℓ reaching recall 0.9 (exact, not timed) |
 | `curves.csv` | each method's recall-candidates frontier within a size cap of 2x or 3x |
-| `train_test.csv` | query-aware training against test recall |
+| `train_test.csv` | query-aware training against test recall and candidates |
 | `lines.csv` | query-aware IVF under every size cap, warm and cold start, with no upper cap |
 | `picks.csv` | every method's cheapest configuration at each recall target, size caps 3 and none, timed, with index size, build time and copies per vector |
 | `lp.csv` | the greedy against the LP optimum |
@@ -321,6 +321,42 @@ split learning-set centroids on node 0. Each runs `scripts/run_all.sh` with
 the default steps (baselines, query_aware, query_aware_cold) over its
 datasets, then again with
 `STEPS="lp query_aware_learn10 query_aware_learn20 query_aware_learn50 lp_cold"`.
+
+## Training against test (generalization)
+
+`train_test.csv`, with training candidates from `scripts/train_test.py`. For
+query-aware IVF at each size from 1x to 3x in steps of 0.1, each ℓ_train and
+all three kinds of centroids, at ℓ = ℓ_train (the probe count the greedy
+optimises): recall and candidates on the learning queries the greedy saw
+against those on the test queries.
+
+- Training recall: the share of the learning (query, neighbour) pairs found
+  by probing ℓ_train lists, as recorded by `scripts/query_aware.py`. Test
+  recall: recall@100 of the test queries at ℓ = ℓ_train.
+- Candidates: list entries scanned per query at ℓ = ℓ_train, averaged over
+  the learning or the test queries. A query that probes ℓ_train lists scans
+  all their entries, so the mean is Σ_j w_j |list j|, with w_j the share of
+  the queries that probe list j. `scripts/train_test.py` solves the greedy
+  again for the lists at each size and stops unless it reproduces the
+  recorded training recall and test candidates.
+- On the 15 ID datasets the learning queries are 20% of the base vectors, so
+  each is its own nearest neighbour and always finds it: at most 0.01 of
+  training recall.
+
+Base-vector centroids, medians over datasets and ℓ_train (range):
+
+| size | training − test recall, ID | OOD | training ÷ test candidates, ID | OOD |
+|---|---|---|---|---|
+| 1x | +0.001 (−0.017 to +0.027) | +0.004 (−0.009 to +0.014) | 1.00 (0.98 to 1.02) | 1.00 (0.96 to 1.12) |
+| 2x | +0.057 (+0.044 to +0.088) | +0.014 (−0.001 to +0.037) | 1.00 (0.99 to 1.02) | 1.00 (0.98 to 1.03) |
+| 3x | +0.094 (+0.075 to +0.140) | +0.023 (−0.001 to +0.058) | 1.00 (0.98 to 1.02) | 1.00 (0.97 to 1.02) |
+
+The copies cost the same on the test queries as on the learning queries but
+help the learning queries more: by about 0.09 of recall at 3x on ID
+datasets, 0.02 on OOD datasets. With learning-set centroids the OOD gap is
+about the same (+0.017 at 2x and +0.019 at 3x; split learning-set centroids
++0.019 and +0.020). On llama the learning-set lists that the queries probe
+hold no base vectors at size 1x, so recall and candidates are 0 there.
 
 ## Hardware and software
 
