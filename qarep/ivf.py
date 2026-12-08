@@ -127,12 +127,21 @@ def _scan(ptr, ids, n, routes, gt, ells):
 
 
 def faiss_index(base, centroids, metric, points, lists):
-    """A faiss IndexIVFFlat that stores the placement, one entry per copy."""
+    """A faiss IndexIVFFlat that stores the placement, one entry per copy,
+    each list in placement order. Filled list by list, which stores the same
+    index as add() but about twice as fast."""
     d, t = base.shape[1], len(centroids)
     quantizer = faiss.IndexFlat(d, _faiss_metric(metric))
     quantizer.add(centroids)
     index = faiss.IndexIVFFlat(quantizer, d, t, _faiss_metric(metric))
-    add(index, base, points, lists)
+    ptr, ids = inverted_lists(points, lists, t)
+    ids = np.ascontiguousarray(ids, np.int64)
+    for j in np.flatnonzero(np.diff(ptr)):
+        s, e = ptr[j], ptr[j + 1]
+        codes = np.ascontiguousarray(base[ids[s:e]], np.float32)
+        index.invlists.add_entries(int(j), int(e - s), faiss.swig_ptr(ids[s:e]),
+                                   faiss.swig_ptr(codes.view(np.uint8)))
+    index.ntotal = len(points)
     return index
 
 
@@ -175,3 +184,23 @@ def latency(index, queries, ell, k=100, n_queries=200, warmup=50, repeats=3):
     finally:
         faiss.omp_set_num_threads(threads)
     return float(np.median(means))
+
+
+def query_times(index, queries, ell, k=100, warmup=50):
+    """Seconds of each query's faiss search probing ell lists, on one thread
+    with one query per call, after warmup untimed searches of the first
+    queries. Only the search call is timed."""
+    params, threads = _params(ell), faiss.omp_get_max_threads()
+    faiss.omp_set_num_threads(1)
+    try:
+        for i in range(warmup):
+            index.search(queries[i:i + 1], k, params=params)
+        out = np.empty(len(queries))
+        for i in range(len(queries)):
+            q = queries[i:i + 1]
+            t0 = time.perf_counter()
+            index.search(q, k, params=params)
+            out[i] = time.perf_counter() - t0
+    finally:
+        faiss.omp_set_num_threads(threads)
+    return out

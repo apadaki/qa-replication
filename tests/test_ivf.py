@@ -39,6 +39,29 @@ class TestEvaluate(unittest.TestCase):
                     self.assertAlmostEqual(
                         ivf.faiss_recall(index, queries, gt, ell), recall)
 
+    def test_faiss_index_matches_add(self):
+        """Filling the lists one by one stores what appending in chunks does."""
+        rng = np.random.default_rng(1)
+        base = rng.standard_normal((2000, 8)).astype(np.float32)
+        queries = rng.standard_normal((40, 8)).astype(np.float32)
+        centroids = ivf.kmeans(base, 25)
+        points = np.r_[np.arange(2000), rng.integers(0, 2000, 1500)]
+        lists = rng.integers(0, 25, len(points))
+        lists[:3] = 7                 # several copies of one vector in one list
+        a = ivf.faiss_index(base, centroids, "l2", points, lists)
+        b = faiss.IndexIVFFlat(faiss.IndexFlatL2(8), 8, 25)
+        b.quantizer.add(centroids)
+        b.is_trained = True
+        ivf.add(b, base, points, lists, chunk=700)
+        ids = lambda index, j: faiss.rev_swig_ptr(index.invlists.get_ids(j),
+                                                  index.invlists.list_size(j)).tolist()
+        self.assertEqual(a.ntotal, b.ntotal)
+        for j in range(25):
+            self.assertEqual(ids(a, j), ids(b, j))
+        params = faiss.SearchParametersIVF(nprobe=5)
+        np.testing.assert_array_equal(a.search(queries, 10, params=params)[1],
+                                      b.search(queries, 10, params=params)[1])
+
 
 if __name__ == "__main__":
     unittest.main()

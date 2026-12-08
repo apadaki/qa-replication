@@ -24,6 +24,8 @@ results/learn-centroids/<dataset>/) and writes to results/:
   lp.csv          the greedy's coverage against the LP optimum
   learn_size.csv  query-aware IVF at recall 0.9 when the greedy sees only a
                   fraction of its learning queries
+  retime.csv      the headline configurations re-timed by scripts/retime.py,
+                  at each recall target re-timed
 """
 import argparse
 import csv
@@ -204,12 +206,33 @@ def learn_size(qa):
     return out
 
 
+def retime(run):
+    out = []
+    for c in run["configs"]:
+        means = c["round_means_ms"]
+        out.append(dict(dataset=run["dataset"], centroids="base", target=run.get("target", 0.9),
+                        method=c["method"],
+                        config=" ".join(f"{k}={v}" for k, v in c["params"].items()),
+                        caps=" ".join(c["caps"]), size=round(c["size"], 4), ell=c["ell"],
+                        recall=round(c["recall"], 5), candidates=round(c["candidates"], 1),
+                        faiss_recall=round(c["faiss_recall"], 5),
+                        latency_ms=round(c["latency_ms"], 4),
+                        latency_quiet_ms=r(c["latency_quiet_ms"], 4),
+                        quiet_rounds=c["quiet_rounds"],
+                        rounds=len(means), round_min_ms=round(min(means), 4),
+                        round_max_ms=round(max(means), 4),
+                        query_p50_ms=round(c["query_ms"]["p50"], 4),
+                        query_p99_ms=round(c["query_ms"]["p99"], 4),
+                        recorded_latency_ms=r(c["recorded"]["latency_ms"], 4)))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--out", default="results")
     args = ap.parse_args()
     tables = {k: [] for k in ("points", "configs", "curves", "train_test", "lines", "picks",
-                              "lp", "learn_size")}
+                              "lp", "learn_size", "retime")}
     load = lambda path: json.load(open(path)) if os.path.exists(path) else None
     for path in sorted(glob.glob(os.path.join(args.out, "**", "baselines.json"),
                                  recursive=True)):
@@ -232,6 +255,8 @@ def main():
             run = load(os.path.join(folder, name))
             if run:
                 tables["lp"] += lp(run)
+        for path in sorted(glob.glob(os.path.join(folder, "retime*.json"))):
+            tables["retime"] += retime(load(path))
         if qa.get("format", 1) >= 2:
             ablation = [load(p) for p in sorted(glob.glob(os.path.join(folder, "query_aware_learn*.json")))]
             if ablation:

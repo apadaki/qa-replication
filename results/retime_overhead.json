@@ -1,0 +1,89 @@
+{
+ "environment": {
+  "host": "starling",
+  "cpu_model": "AMD EPYC 9575F 64-Core Processor",
+  "cpus": 256,
+  "cpu": 117,
+  "cpu_siblings": "117,245",
+  "numa_node": 1,
+  "memory_policy": {
+   "policy": "bind",
+   "preferred node": "1",
+   "membind": "1"
+  },
+  "governor": "performance",
+  "mem_total_gb": 3019.1160049438477,
+  "mem_available_gb": 1334.5153732299805,
+  "kernel": "7.0.0-38-generic",
+  "python": "3.12.14",
+  "numpy": "2.5.3",
+  "faiss": "1.15.0",
+  "git_commit": "dc572feb6d7eb1312735f314e2e5ed021d0c1bb9",
+  "git_dirty": true,
+  "code_sha256": {
+   "qarep/__init__.py": "e3b0c44298fc1c14",
+   "qarep/data.py": "ca32f3e8a0a4a1f6",
+   "qarep/ivf.py": "fc9de89790ec973f",
+   "qarep/lp.py": "8c11809d2be7d713",
+   "qarep/placements.py": "2aeffb6958e81b6f",
+   "qarep/query_aware.py": "3cee9fe8d9dca508",
+   "scripts/baselines.py": "a8a45c48a0a6d779",
+   "scripts/collect.py": "8201acf362e61373",
+   "scripts/common.py": "f309625d4288c8a4",
+   "scripts/lp.py": "2b6e08bf158f3126",
+   "scripts/plot_size.py": "4613ee504cc0c8c5",
+   "scripts/query_aware.py": "1a23131aaa6e6935",
+   "scripts/retime.py": "432ea8bdfefeb2f6",
+   "scripts/retime_overhead.py": "eecdd1f897ab8759",
+   "scripts/train_test.py": "9b73326bc58e3548"
+  }
+ },
+ "sibling": 245,
+ "pairs": 3,
+ "rows": [
+  {
+   "dataset": "glove-200-cosine",
+   "key": "ivf ell=282",
+   "ell": 282,
+   "first_timing_ms": 5.376206478103995,
+   "paper_protocol_ms": 6.431207950226963,
+   "all_off_ms": 6.330124394502491,
+   "first200_off_ms": 6.311190878041089,
+   "all_on_ms": 7.036977280862629,
+   "first200_on_ms": 6.975200334563851
+  },
+  {
+   "dataset": "yahoo-minilm-384-normalized",
+   "key": "ivf ell=18",
+   "ell": 18,
+   "first_timing_ms": 0.6234074593521655,
+   "paper_protocol_ms": 0.6941913045011461,
+   "all_off_ms": 0.6814823159947991,
+   "first200_off_ms": 0.6814361200667918,
+   "all_on_ms": 0.7328288503922522,
+   "first200_on_ms": 0.7427697093226016
+  },
+  {
+   "dataset": "codesearchnet-jina-768-cosine",
+   "key": "ivf ell=32",
+   "ell": 32,
+   "first_timing_ms": 2.898210589773953,
+   "paper_protocol_ms": 3.063543764874339,
+   "all_off_ms": 3.142482474911958,
+   "first200_off_ms": 3.142156139947474,
+   "all_on_ms": 3.4431386194191873,
+   "first200_on_ms": 3.4035750036127865
+  },
+  {
+   "dataset": "cqadupstack-lemur-2048-ip",
+   "key": "ivf ell=258",
+   "ell": 258,
+   "first_timing_ms": 29.7868002159521,
+   "paper_protocol_ms": 30.897776240017265,
+   "all_off_ms": 30.853842535056174,
+   "first200_off_ms": 30.902302514296025,
+   "all_on_ms": 28.57822046428919,
+   "first200_on_ms": 28.68375409161672
+  }
+ ]
+}

@@ -224,3 +224,6 @@ __marimo__/
 
 # raw per-run outputs (1.4 GB); results/*.csv hold the collected results
 results/**/*.json
+# except the re-timing records (small; the setup and every round)
+!results/**/retime*.json
+!results/retime_overhead.json

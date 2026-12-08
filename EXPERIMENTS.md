@@ -23,6 +23,7 @@ finished dataset into CSV files in `results/`:
 | `picks.csv` | every method's cheapest configuration at each recall target, size caps 3 and none, timed, with index size, build time and copies per vector |
 | `lp.csv` | the greedy against the LP optimum |
 | `learn_size.csv` | query-aware IVF with a fraction of the learning queries |
+| `retime.csv` | the headline configurations re-timed at recall 0.9 and 0.95 (see "Re-timing the headline latencies") |
 
 The first round (2026-12-05/06) measured sizes up to 3x. The second round
 (2026-12-06/07) adds everything from "No size cap" on below; the first
@@ -357,6 +358,158 @@ datasets, 0.02 on OOD datasets. With learning-set centroids the OOD gap is
 about the same (+0.017 at 2x and +0.019 at 3x; split learning-set centroids
 +0.019 and +0.020). On llama the learning-set lists that the queries probe
 hold no base vectors at size 1x, so recall and candidates are 0 there.
+
+## Re-timing the headline latencies
+
+The latencies above time each configuration once per run, in one sitting
+(3 back-to-back repeats of 200 queries), on a machine shared with other
+users' jobs, and keep only the median. `scripts/retime.py` times the
+configurations behind the headline latencies again, more carefully, at
+recall 0.9 and 0.95 (2026-12-08).
+
+**Scope.** Base-vector centroids, and separately recall@100 >= 0.9 and
+>= 0.95: each baseline's cheapest configuration of at most 3 entries per
+vector and query-aware IVF's cheapest configuration under size caps 1, 1.5,
+2, 2.5 and 3, picked from the exact results (`ivf.cheapest`; at 0.9 the
+configurations of `points.csv`). Configurations with the same placement
+(vanilla IVF, query-aware IVF at cap 1, a SPANN setting that adds no copies)
+share one index but are timed separately, which shows the noise between
+identical indexes. 228 configurations at 0.9 and 223 at 0.95, on all 24
+datasets. At 0.9 every one was timed in the original runs; at 0.95 the 168
+picks of the recall curves were (each baseline and query-aware IVF at cap
+3), the other 55 (query-aware IVF at caps 1 to 2.5) have no earlier time.
+
+**Placements** (`retime.py place`). Each placement is rebuilt with the
+original run's code and seeds: k-means, the 64 nearest centroids, the
+placement rule, and for query-aware IVF the greedy, stopped after the
+largest prefix needed. Its exact recall and candidates at its ℓ must equal
+the recorded ones, or the run stops. Placements are saved, so the timed
+indexes can be rebuilt.
+
+**Timing** (`retime.py time`). One process per dataset and target, pinned to
+one physical core (`sched_setaffinity`), faiss on one thread, its memory
+bound to the core's NUMA node (`numactl --membind`). Each index is the same
+IndexIVFFlat as before (now filled list by list, which stores the same
+index, checked in `tests/test_ivf.py`), searched with nprobe = ℓ, k = 100
+and duplicate ids skipped. 10 rounds; each round visits every configuration
+of the dataset once, in a new random order (seed 1234), runs 50 untimed
+searches of the first test queries, then searches all 1000 test queries one
+per call and times each call (`ivf.query_times`). Built indexes are kept
+between visits up to 180 GB (120 GB on dpr and msmarco), least recently
+used dropped first, so on dpr and msmarco some are rebuilt for a later
+visit. The faiss recall is checked on the first visit.
+
+**Memory placement.** A first re-timing (2026-12-07) only preferred the
+core's node for memory (`numactl --preferred`). The node was short of free
+memory (most of it held by the page cache), and the kernel then takes pages
+from the other node instead of reclaiming, so some indexes were in the other
+node's memory and searched up to 17% slower than the same index in local
+memory, with no sign in the results except their time per candidate. On
+cqadupstack-lemur, for example, vanilla IVF, top-r, ε-closure and
+query-aware IVF at caps 1.5 and 3 were 12–17% slower there than with the
+memory bound. With `--membind`, the time per candidate scanned is within
+13% across the configurations of every dataset (median 5–7%), except llama
+and yi, where query-aware IVF's searches are so short (0.05–0.2 ms) that
+the fixed cost of each query (ranking the centroids) is a large part of
+them. The first re-timing is superseded and not kept in `results/`.
+
+**Interference.** A process on the timing core's SMT sibling slows the
+search: another user's numeric job there made every search about 50%
+slower in a test. So a program that only executes PAUSE (`scripts/spin.c`)
+runs pinned to the sibling during the timing, and the scheduler puts other
+processes elsewhere. Against a sibling left to the scheduler it makes
+vanilla IVF's search 8–11% slower on glove, yahoo and codesearchnet and 7%
+faster on cqadupstack-lemur, where other processes may have used the free
+sibling (`scripts/retime_overhead.py`, `results/retime_overhead.json`: 3
+passes each way, alternating, on core 117 with the memory bound, while the
+other three cores were timing). Each visit records the share of its time
+that other processes ran on the timing CPU and on the sibling (from
+`/proc/stat`, minus our own and the PAUSE program's CPU time). `/proc/stat`
+counts in 10 ms ticks, so for the shortest visits (searches under about
+0.1 ms, 0.1 s per visit) a single tick of another process already counts as
+more than 5%.
+
+**Statistics.** A configuration's latency is the median over the 10 rounds
+of its mean time per query (the paper's statistic, over 10 repeats of 1000
+queries instead of 3 of 200); `latency_quiet_ms` is the same median over
+the rounds in which other processes took less than 5% of the visit on both
+the CPU and its sibling. Also kept: each round's mean, per-query
+percentiles, and every query's time (`retime.npz`). Because each round
+interleaves the configurations, slow periods of the machine affect all the
+methods of a dataset alike, so ratios between methods are more reliable
+than absolute times.
+
+**How it was run.** 2026-12-08, 16:27–20:47 UTC, on one AMD EPYC 9575F (2 ×
+64 cores, SMT on, governor `performance`) shared with other users' jobs.
+Placements for 0.95 on NUMA node 0 (two queues, 32 threads); those for 0.9
+are the first re-timing's, built by the same code. Timing on node 1, four
+processes at a time on cores 98, 110, 117 and 127 (siblings 226, 238, 245
+and 255; one per 8-core CCD; this account could use CPUs 0–63, 96–191 and
+224–255), with the memory bound to node 1. The machine's load average was
+about 40 until 19:50 UTC and up to 100 for most of the last hour, from other
+users' jobs on the same CCDs, which share the L3 cache and the memory
+bandwidth (each round records the load). 18 of the 48 timings (dataset and
+target) saw a load of 65 or more; in these a configuration's 10 round means
+differ by up to 76%, against up to 43% in the others. Ratios between methods
+held: the best baseline ÷ query-aware IVF at cap 3 in time per query,
+divided by the same ratio in candidates, has a median of 0.98 (0.91–1.01) in
+these and 0.99 (0.95–1.03) in the others (llama and yi left out). Every
+timing ran the same code (the hashes in each `retime.json` agree): commit
+a355dc8 plus the changes that add re-timing (`scripts/retime.py`,
+`qarep/ivf.py`); commit dc572fe, made during the run, changes nothing the
+timing uses. Outputs: `results/<dataset>/retime.json` and `retime.npz` at
+0.9, `retime_0.95.json` and `retime_0.95.npz` at 0.95 (per configuration and
+per round, with the machine, the core, the memory policy, the load, software
+versions and hashes of the code); `scripts/collect.py` gathers them into
+`retime.csv`, with a column `target`.
+
+**Results** (`retime.csv`).
+
+- Every faiss recall reaches the target, as before.
+- All 10 rounds were quiet for 223 of the 228 configurations at 0.9 and
+  217 of the 223 at 0.95. The others are query-aware IVF on llama and yi,
+  the shortest searches (0.05–0.2 ms), where one tick of another process
+  counts as more than 5%; for every configuration the median over all
+  rounds and over the quiet rounds differ by at most 1.2%.
+- A configuration's 10 round means differ by a median of 9% (largest
+  against smallest).
+- Configurations with the same placement (vanilla IVF and query-aware IVF
+  with no copies) differ by a median of 1.0% at 0.9 (at most 3.8%) and
+  0.7% at 0.95 (at most 2.9%); in the first timing they differed by a
+  median of 11% (at most 62%).
+- Among the configurations of a dataset, one that scans fewer candidates
+  than another is more than 3% slower only when the two are within 3.5%
+  in candidates.
+- New against first timing, per configuration: median 1.11× at both
+  targets (middle half 0.97–1.23× at 0.9), range 0.24–1.64×. The holder
+  accounts for up to 11%; the first timing's protocol, run again on core
+  117 with the sibling free, also gave 4–20% more than the first timing on
+  glove, yahoo, codesearchnet and cqadupstack-lemur, while timing all 1000
+  queries instead of the first 200 changed the mean by less than 1.5%. So
+  the machine itself has slowed since the first timing; absolute times
+  depend on its state, and methods are compared within a dataset.
+- Best baseline ÷ query-aware IVF, median over the 24 datasets:
+
+  | recall | ≤ 1.5× | ≤ 2× | ≤ 3× |
+  |---|---|---|---|
+  | 0.9, time per query | 1.26× | 1.30× | 1.34× |
+  | 0.9, candidates | 1.30× | 1.35× | 1.37× |
+  | 0.95, time per query | 1.18× | 1.25× | 1.25× |
+  | 0.95, candidates | 1.19× | 1.27× | 1.27× |
+
+  At 0.9 query-aware IVF is at least as fast as the best baseline on every
+  dataset at ≤ 2× (on laion, 1.00×, it adds no copies, so both time the
+  vanilla IVF index). At 0.95 it is slower on laion (0.99×: it adds no
+  copies, and SPANN scans 1% fewer candidates) and on codesearchnet at ≤ 2×
+  (0.94×; 1.04× at ≤ 3×). The largest gains are on llama (11.5× at 0.9,
+  14.6× at 0.95) and yi (5.3×, 6.4× at ≤ 3×), less than in candidates (18×
+  and 6–7×) because of the fixed cost of each query.
+
+- The first re-timing (memory preferred, not bound) gave 1.35× and 1.36× at
+  0.9; its gains differed from these on the datasets whose indexes were
+  partly in the other node's memory (hotpotqa 1.58× there against 1.38×
+  here, where SOAR's index was remote; cqadupstack-lemur 1.13× against
+  1.40× at ≤ 3×, where query-aware IVF's was).
 
 ## Hardware and software
 
