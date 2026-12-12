@@ -24,6 +24,7 @@ finished dataset into CSV files in `results/`:
 | `lp.csv` | the greedy against the LP optimum |
 | `learn_size.csv` | query-aware IVF with a fraction of the learning queries |
 | `retime.csv` | the headline configurations re-timed at recall 0.9 and 0.95 (see "Re-timing the headline latencies") |
+| `popular.csv` | the popularity baseline: recall against the number of base vectors scanned (see "Popularity baseline") |
 
 The first round (2026-12-05/06) measured sizes up to 3x. The second round
 (2026-12-06/07) adds everything from "No size cap" on below; the first
@@ -358,6 +359,31 @@ datasets, 0.02 on OOD datasets. With learning-set centroids the OOD gap is
 about the same (+0.017 at 2x and +0.019 at 3x; split learning-set centroids
 +0.019 and +0.020). On llama the learning-set lists that the queries probe
 hold no base vectors at size 1x, so recall and candidates are 0 there.
+
+## Popularity baseline
+
+`scripts/popular.py`, `popular.csv` (2026-12-12). A baseline that uses the
+learning queries but no IVF: a base vector's mass is the number of learning
+queries (the same as query-aware IVF's) that have it among their 100
+nearest neighbours, and the index is the R vectors of most mass (ties by
+id). A query scans all R, so it finds exactly those of its neighbours that
+are among them: candidates are R, and recall against R is exact, computed
+from the neighbour lists alone. `popular.csv` has recall at 200 values of R
+log-spaced from 100 to n and at the smallest R reaching each recall target
+of the recall curves (0.5, ..., 0.99); `size` is R / n, the share of the
+base vectors the index holds. It has no centroids to rank, which an IVF
+search also pays for (t of them) but does not count as candidates.
+
+At recall 0.9, against query-aware IVF's candidates at size ≤ 3x:
+
+- llama: 3,051 against 1,761 (1.7x), yi: 11,389 against 3,639 (3.1x);
+  0.09x and 0.50x vanilla IVF's. Their learning queries' neighbours
+  cover 13% and 44% of the base vectors. On llama it scans fewer candidates
+  than query-aware IVF below recall 0.62, but more than its cold start at
+  every target.
+- The other 22 datasets: the learning queries' neighbours cover 48–100% of
+  the base vectors, and R at recall 0.9 is 48–78% of n: 2.3–309x query-aware
+  IVF's candidates (median 47x) and 1.9–190x vanilla IVF's (median 26x).
 
 ## Re-timing the headline latencies
 

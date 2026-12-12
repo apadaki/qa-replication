@@ -26,6 +26,8 @@ results/learn-centroids/<dataset>/) and writes to results/:
                   fraction of its learning queries
   retime.csv      the headline configurations re-timed by scripts/retime.py,
                   at each recall target re-timed
+  popular.csv     the popularity baseline of scripts/popular.py: recall
+                  against R, the number of base vectors scanned
 """
 import argparse
 import csv
@@ -227,12 +229,18 @@ def retime(run):
     return out
 
 
+def popular(run):
+    n = run["n"]
+    return [dict(dataset=run["dataset"], recall=round(v, 5), candidates=c, size=round(c / n, 6))
+            for c, v in zip(run["curve"]["R"], run["curve"]["recall"])]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--out", default="results")
     args = ap.parse_args()
     tables = {k: [] for k in ("points", "configs", "curves", "train_test", "lines", "picks",
-                              "lp", "learn_size", "retime")}
+                              "lp", "learn_size", "retime", "popular")}
     load = lambda path: json.load(open(path)) if os.path.exists(path) else None
     for path in sorted(glob.glob(os.path.join(args.out, "**", "baselines.json"),
                                  recursive=True)):
@@ -257,6 +265,9 @@ def main():
                 tables["lp"] += lp(run)
         for path in sorted(glob.glob(os.path.join(folder, "retime*.json"))):
             tables["retime"] += retime(load(path))
+        run = load(os.path.join(folder, "popular.json"))
+        if run:
+            tables["popular"] += popular(run)
         if qa.get("format", 1) >= 2:
             ablation = [load(p) for p in sorted(glob.glob(os.path.join(folder, "query_aware_learn*.json")))]
             if ablation:
