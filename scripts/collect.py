@@ -10,7 +10,8 @@ results/learn-centroids/<dataset>/) and writes to results/:
   configs.csv     every baseline configuration at its cheapest probe count
                   reaching recall@100 >= 0.9 (exact candidates, not timed)
   curves.csv      each method's recall-candidates frontier over all its
-                  configurations of at most CAPS entries per vector
+                  configurations of at most CAPS entries per vector (thinned
+                  as common.thin, keeping the first point at each target)
   train_test.csv  query-aware training recall and candidates against test
                   recall and candidates at ell = ell_train, by size up to 3
                   (training candidates from scripts/train_test.py)
@@ -26,8 +27,17 @@ results/learn-centroids/<dataset>/) and writes to results/:
                   fraction of its learning queries
   retime.csv      the headline configurations re-timed by scripts/retime.py,
                   at each recall target re-timed
+  retime_hybrid.csv  IVF with a popular set timed by scripts/retime_hybrid.py,
+                  with the configurations it is compared with, timed in the
+                  same rounds
   popular.csv     the popularity baseline of scripts/popular.py: recall
                   against R, the number of base vectors scanned
+  hybrid.csv      IVF with a popular set (scripts/hybrid.py): per mass, the
+                  cheapest (R, ell) reaching each recall
+  lira.csv        LIRA's router and redundancy against the centroid router
+                  and query-aware placement (scripts/lira.py): per router,
+                  probe rule, placement and size, the recall-candidates
+                  frontier over its settings (and over ell_train)
 """
 import argparse
 import csv
@@ -35,8 +45,9 @@ import glob
 import json
 import os
 
+from scripts.common import thin
+
 CAPS = (2.0, 3.0)
-RECALL_STEP = 0.005     # frontier points closer in recall than this are thinned
 MAX_SIZE = 3.0
 
 
@@ -106,14 +117,10 @@ def curves(base, qa):
         for method in dict.fromkeys(r["method"] for r in base["runs"] + qa["runs"]):
             rows = sorted((row for run in base["runs"] + qa["runs"]
                            if run["method"] == method and run["entries_per_vector"] <= cap + 1e-9
-                           for row in run["rows"]), key=lambda r: r["entries"])
-            last = -1.0
-            for r_ in rows:
-                if r_["recall"] >= last + RECALL_STEP:
-                    out.append(dict(**key(base), cap=cap, method=method,
-                                    recall=round(r_["recall"], 5),
-                                    candidates=round(r_["entries"], 1)))
-                    last = r_["recall"]
+                           for row in run["rows"]), key=lambda r: (r["entries"], -r["recall"]))
+            for r_ in thin(rows):
+                out.append(dict(**key(base), cap=cap, method=method,
+                                recall=round(r_["recall"], 5), candidates=round(r_["entries"], 1)))
     return out
 
 
@@ -229,10 +236,44 @@ def retime(run):
     return out
 
 
+def retime_hybrid(run):
+    """As retime(), with each configuration's search path and, for a
+    popular set, the masses it is cheapest for."""
+    return [dict(row, search=c["search"], masses=" ".join(c["masses"] or []))
+            for row, c in zip(retime(run), run["configs"])]
+
+
 def popular(run):
     n = run["n"]
     return [dict(dataset=run["dataset"], recall=round(v, 5), candidates=c, size=round(c / n, 6))
             for c, v in zip(run["curve"]["R"], run["curve"]["recall"])]
+
+
+def hybrid(run):
+    return [dict(dataset=run["dataset"], mass=mass, recall=round(x["recall"], 5),
+                 candidates=round(x["candidates"], 1), R=x["R"], ell=x["ell"])
+            for mass, m in run["masses"].items() for x in m["frontier"]]
+
+
+def lira(run):
+    """Curves that differ only in ell_train are merged into one frontier."""
+    groups = {}
+    for c in run["curves"]:
+        router = "centroid" if c["router"] == "centroid" else "lira-" + c["router"]
+        placement = c["placement"]
+        if placement in ("lira", "qa-router"):
+            placement += "-" + (c["placement_router"] or c["router"])
+        key = (router, c["rule"], placement, c["size_target"] or 1.0)
+        groups.setdefault(key, []).append(c)
+    out = []
+    for (router, rule, placement, target), cs in groups.items():
+        rows = sorted((x for c in cs for x in c["rows"]), key=lambda x: (x["candidates"], -x["recall"]))
+        size = max(c["size"] for c in cs)
+        for x in thin(rows):
+            out.append(dict(dataset=run["dataset"], router=router, rule=rule, placement=placement,
+                            size_target=target, size=round(size, 4), recall=round(x["recall"], 5),
+                            candidates=round(x["candidates"], 1)))
+    return out
 
 
 def main():
@@ -240,7 +281,8 @@ def main():
     ap.add_argument("--out", default="results")
     args = ap.parse_args()
     tables = {k: [] for k in ("points", "configs", "curves", "train_test", "lines", "picks",
-                              "lp", "learn_size", "retime", "popular")}
+                              "lp", "learn_size", "retime", "retime_hybrid", "popular",
+                              "hybrid", "lira")}
     load = lambda path: json.load(open(path)) if os.path.exists(path) else None
     for path in sorted(glob.glob(os.path.join(args.out, "**", "baselines.json"),
                                  recursive=True)):
@@ -263,11 +305,14 @@ def main():
             run = load(os.path.join(folder, name))
             if run:
                 tables["lp"] += lp(run)
-        for path in sorted(glob.glob(os.path.join(folder, "retime*.json"))):
-            tables["retime"] += retime(load(path))
-        run = load(os.path.join(folder, "popular.json"))
-        if run:
-            tables["popular"] += popular(run)
+        for name, table in (("retime", retime), ("retime_hybrid", retime_hybrid)):
+            for path in sorted(glob.glob(os.path.join(folder, name + ".json"))
+                               + glob.glob(os.path.join(folder, name + "_[0-9]*.json"))):
+                tables[name] += table(load(path))
+        for name, table in (("popular", popular), ("hybrid", hybrid), ("lira", lira)):
+            run = load(os.path.join(folder, name + ".json"))
+            if run:
+                tables[name] += table(run)
         if qa.get("format", 1) >= 2:
             ablation = [load(p) for p in sorted(glob.glob(os.path.join(folder, "query_aware_learn*.json")))]
             if ablation:

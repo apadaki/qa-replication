@@ -17,7 +17,7 @@ finished dataset into CSV files in `results/`:
 |---|---|
 | `points.csv` | each baseline's cheapest configuration of size ≤ 3 and query-aware IVF's under each size cap up to 3, at recall 0.9, timed |
 | `configs.csv` | every baseline configuration at its cheapest ℓ reaching recall 0.9 (exact, not timed) |
-| `curves.csv` | each method's recall-candidates frontier within a size cap of 2x or 3x |
+| `curves.csv` | each method's recall-candidates frontier within a size cap of 2x or 3x, keeping the exact cheapest point at each recall target (0.5, 0.6, 0.7, 0.8, 0.85, 0.9, 0.95, 0.99) |
 | `train_test.csv` | query-aware training against test recall and candidates |
 | `lines.csv` | query-aware IVF under every size cap, warm and cold start, with no upper cap |
 | `picks.csv` | every method's cheapest configuration at each recall target, size caps 3 and none, timed, with index size, build time and copies per vector |
@@ -25,11 +25,19 @@ finished dataset into CSV files in `results/`:
 | `learn_size.csv` | query-aware IVF with a fraction of the learning queries |
 | `retime.csv` | the headline configurations re-timed at recall 0.9 and 0.95 (see "Re-timing the headline latencies") |
 | `popular.csv` | the popularity baseline: recall against the number of base vectors scanned (see "Popularity baseline") |
+| `hybrid.csv` | IVF with a popular set: per mass, the cheapest (R, ℓ) at each recall (see "IVF with a popular set") |
+| `retime_hybrid.csv` | IVF with a popular set timed beside the headline configurations (see "Timing IVF with a popular set") |
+| `lira.csv` | LIRA's router and redundancy against the centroid router and query-aware placement (see "LIRA") |
 
 The first round (2026-12-05/06) measured sizes up to 3x. The second round
 (2026-12-06/07) adds everything from "No size cap" on below; the first
 round's files are kept in `/mnt/data/ivf_proj/qa-replication-results-v1/`.
-Its baselines (`"format": 2`) reproduce the first round's. Its query-aware
+Its baselines (`"format": 2`) reproduce the first round's.
+Until 2026-12-14 `curves.csv` kept a point only every 0.005 of recall, so
+the first point at or above a target could cost more than the cheapest
+point reaching it (median 0.3% more candidates at 0.9, 2.3% at 0.95, 9.9%
+at 0.99); it now also keeps the cheapest point at each target, and no
+value at a target went up. Its query-aware
 files are `"format": 3`, which fixes two things in the first round and in the
 first files of the second (`"format": 2`). The copies of a size were rounded
 to the nearest integer, so a prefix could exceed its cap by one copy and drop
@@ -491,7 +499,10 @@ versions and hashes of the code); `scripts/collect.py` gathers them into
 
 **Results** (`retime.csv`).
 
-- Every faiss recall reaches the target, as before.
+- Every faiss recall is within 7e-5 of the exact recall; 66 of the 451
+  are below it, on ccnews, imagenet-align, imagenet-clip and laion, from
+  ties in distance in the ground truth. Two fall just under the target:
+  SOAR and ε-closure on laion at 0.95 (0.94999).
 - All 10 rounds were quiet for 223 of the 228 configurations at 0.9 and
   217 of the 223 at 0.95. The others are query-aware IVF on llama and yi,
   the shortest searches (0.05–0.2 ms), where one tick of another process
@@ -536,6 +547,183 @@ versions and hashes of the code); `scripts/collect.py` gathers them into
   partly in the other node's memory (hotpotqa 1.58× there against 1.38×
   here, where SOAR's index was remote; cqadupstack-lemur 1.13× against
   1.40× at ≤ 3×, where query-aware IVF's was).
+
+## IVF with a popular set
+
+`scripts/hybrid.py`, `hybrid.csv` (2026-12-14). The popularity baseline
+combined with IVF, at index size 1x: the R base vectors of most mass leave
+their home lists for a set every query scans, and the query also probes its
+ℓ nearest lists, which hold every other vector. Same clustering and probe
+rule as the baselines. Two kinds of mass: `plain`, the popularity
+baseline's (a vector's count of learning (query, neighbour) pairs), and
+`residual<ℓ_train>` for ℓ_train = 1, 2, 4, which counts only the pairs whose
+home list the learning query does not probe at ℓ_train: the pairs
+query-aware IVF covers with copies. Recall is exact (a neighbour is found if
+it is in the set or its home list is probed); candidates are R plus the
+entries of the probed lists. Every R in {0} and 400 values log-spaced from
+10 to n is scored at every ℓ from 0 to t: R = 0 is vanilla IVF (checked
+against `baselines.json`) and ℓ = 0 the popularity baseline (checked against
+`popular.json`). `hybrid.csv` has, per mass, the cheapest (R, ℓ) reaching
+each recall, thinned as `curves.csv`. R and ℓ are picked on the test
+queries, as every method's setting is.
+
+At recall 0.9 (cheapest over the masses):
+
+- Fewer candidates than vanilla IVF on 11 of the 24 datasets, always with
+  a residual mass; on the other 13 its cheapest R is 0, so it is vanilla
+  IVF.
+- More candidates than query-aware IVF at ≤ 2x on 23 of 24: median 1.46x
+  (0.97–2.21x). The exception is imagenet-align (0.97x), where query-aware
+  IVF adds nothing over vanilla IVF at 0.9.
+- Largest gains over vanilla IVF: llama 3,037 candidates (vanilla IVF
+  32,564; query-aware IVF at ≤ 2x 1,761), yi 6,167 (23,004; 4,427), glove
+  193,742 (291,076; 174,126).
+
+## Timing IVF with a popular set
+
+`scripts/retime_hybrid.py`, `retime_hybrid.csv` (2026-12-14, 13:29–16:12
+UTC). Scope: the 27 (dataset, target) pairs where some mass's cheapest point
+at the target has R > 0, 11 at recall 0.9 and 16 at 0.95; elsewhere IVF with
+a popular set is vanilla IVF, timed in `retime.csv`.
+
+**Placements** (`retime_hybrid.py place`). Per mass, the cheapest (R, ℓ) at
+the target, rebuilt with the centroids `retime.py` saved; its exact recall
+and candidates must equal the recorded ones. Masses giving the same set and
+ℓ share a configuration.
+
+**Search.** An IndexIVFFlat of t + 1 lists, the popular set in the last. A
+query ranks the t centroids with a flat index for its ℓ nearest lists, and
+one faiss call (`search_preassigned`, with the search parameters of
+`retime.py`: nprobe ℓ + 1, duplicate ids skipped) scans the popular set and
+then these lists. Both calls are timed. With ℓ = 0 no centroid is ranked.
+
+**Timing** (`retime_hybrid.py time`). In the same rounds, from
+`retime.py`'s configurations for the target and with its saved placements:
+vanilla IVF, query-aware IVF under caps 2 and 3, and every baseline of at
+most cap entries per vector whose latency in `retime.csv` was within 10%
+of the fastest such baseline, for caps 2 and 3. Also timed is vanilla IVF
+searched the popular-set way (R = 0, `config` `mass=None R=0`), to measure
+that search path. Protocol of `retime.py`: 10 rounds in a new random order,
+50 untimed searches, then the 1000 test queries one per call; one process per
+(dataset, target) on core 98, 110, 117 or 127 with its sibling held, memory
+bound to node 1, built indexes kept up to 80 GB. LIRA (below) ran on node 0
+meanwhile.
+
+Results:
+
+- Every faiss recall matches the exact recall, except for the distance ties
+  of the re-timing (ccnews, imagenet-align, imagenet-clip and laion; the
+  other methods' configurations give the same faiss recall as in
+  `retime.csv`). 14 popular-set configurations there fall up to 6e-5 under
+  the target.
+- Search path: vanilla IVF searched the popular-set way against the usual
+  way, median 0.99x at 0.9 (0.975–1.002x) and 1.00x at 0.95
+  (0.967–1.018x). It is up to 3% faster on the shortest searches (llama,
+  yi), whose fixed cost per call it lowers; popular-set times are not
+  corrected for this.
+- In the same rounds, best baseline ÷ query-aware IVF agrees with
+  `retime.csv`: median 0.99 times its value at 0.9, 1.00 at 0.95.
+- Popularity + IVF ÷ query-aware IVF at ≤ 3x, on the timed datasets: median
+  1.41x in time (1.62x in candidates) at 0.9, 1.34x (1.49x) at 0.95. The
+  gap in time is much smaller than in candidates on llama (1.10x against
+  1.74x at 0.9) and yi (1.24x against 1.69x). There the cheapest ℓ is small
+  (0 on llama, so no centroid is ranked), and the fixed cost per query is a
+  large part of a search.
+- It is the fastest baseline on 4 of the 11 timed datasets at 0.9 (llama,
+  yi, glove, imagenet-align) and 7 of 16 at 0.95.
+- Best baseline ÷ query-aware IVF in time per query, median over the 24
+  datasets, without and with popularity + IVF among the baselines (with: its
+  ratio to query-aware IVF in the same rounds where it was timed, the rest
+  from `retime.csv`):
+
+  | recall | ≤ 2x | ≤ 3x |
+  |---|---|---|
+  | 0.9 | 1.30x → 1.26x | 1.34x → 1.29x |
+  | 0.95 | 1.25x → 1.22x | 1.25x → 1.22x |
+
+  Geometric means: 1.47x → 1.23x and 1.52x → 1.28x at 0.9, 1.41x → 1.16x
+  and 1.45x → 1.20x at 0.95. The largest gains shrink: llama 11.5x → 1.10x
+  and yi 5.27x → 1.24x at 0.9 (≤ 3x), glove 1.57x → 1.12x. Query-aware IVF
+  is slower than the best baseline at 0.9 only on imagenet-align (0.98x).
+  At 0.95 and ≤ 2x it is slower on 6 datasets (yi 0.98x, cqadupstack-lemur
+  0.95x, laion 0.99x, glove 0.94x, imagenet-align 0.97x, and codesearchnet
+  0.94x as before); at ≤ 3x on 4 (cqadupstack-lemur 0.98x, laion 0.99x,
+  glove 0.94x, imagenet-align 0.97x).
+
+## LIRA
+
+`scripts/lira.py`, `lira.csv` (2026-12-14). LIRA (Zeng et al., WWW 2025;
+github.com/SimoneZeng/LIRA-ANN-search) learns which lists to probe and which
+vectors to copy. Exact candidates, not timed. Same clustering and lists as
+the baselines.
+
+- Router: LIRA's two-branch MLP (`MLP_2_Input`). Its inputs are the query
+  and its standardized distances to the t centroids (L2, or minus the inner
+  product on `ip` data, as the probe rule ranks them; LIRA's code uses L2).
+  It outputs one probability per list that the list holds one of the query's
+  100 nearest neighbours. BCE loss, Adam at lr 1e-4, batch 512, shuffled
+  batches, at least 10 epochs and 20,000 steps.
+- Training data: `base` is a random 20% of the base vectors with their 100
+  nearest among the other base vectors (LIRA trains on base vectors; on the
+  15 ID datasets this is the learning set's recipe), on every dataset.
+  `learn` is query-aware IVF's learning queries, on the 9 OOD datasets
+  (query logs).
+- Probe rules: `threshold`, LIRA's (the lists of probability > σ, σ from
+  LIRA's grid 0.1–0.98 in steps of 0.02 and 25 values log-spaced from 1e-4
+  to 0.1, so that it reaches high recall); `top` (the ℓ most probable lists,
+  every ℓ); `centroid` (the ℓ nearest lists).
+- Placements at sizes 1.03, 1.1, 1.25, 1.5 and 2x:
+  - `none`: vanilla IVF.
+  - `lira`: LIRA's redundancy, as its code. The vectors to which the router
+    (run on the vector) gives the most lists of probability > 1/2 get one
+    copy each, in their most probable other list if its probability is
+    > 1/2; the router is not retrained.
+  - `qa`: query-aware IVF's warm greedy at ℓ_train = 1, 2, 4.
+  - `qa-router`: the same greedy with the learning queries probing their
+    ℓ_train most probable lists under the router.
+- `lira.csv` has, per router, rule, placement and size, the
+  recall-candidates frontier over σ or ℓ and ℓ_train. With the centroid
+  router, `qa` reproduces `query_aware.json` exactly at recall 0.9 and 0.95
+  at the sizes both have (1.1, 1.5, 2x), except for 8 of 288
+  (ℓ_train, size, target) at 2x. There `query_aware.py`, which tries
+  only ℓ ≥ ℓ_train and stops past n entries per query, misses a cheaper
+  point that `lira.py`, trying every ℓ, finds. Query-aware IVF's cheapest
+  point under a cap of 1.1, 1.5 or 2 (over all of `query_aware.py`'s
+  sizes) is never more than `lira.py`'s, so no result above changes.
+- The router's cost is not counted, as ranking the centroids is not. Its MLP
+  costs as many multiply-adds as computing the distances to 170–1,700 base
+  vectors: least on high-dimensional datasets, most on llama (1,400), yi
+  (1,250), yandex (1,570), glove (1,690) and dpr (1,700).
+
+At recall 0.9 and size ≤ 1.5x, cheapest over the probe rules. The router is
+the one trained on the learning queries where there is one, else the base
+one:
+
+- LIRA's redundancy does not help: under its router it scans a median 1.04x
+  the candidates of no copies (0.89–1.06x), fewer on 2 of 24 datasets.
+- Query-aware copies placed for the router scan fewer candidates than
+  LIRA's copies on all 24 datasets: median 0.79x (0.18–0.91x).
+- Against query-aware IVF (centroid router): LIRA's router with its own
+  copies, median 1.36x (0.05–6.54x); with query-aware copies, median 1.11x
+  (0.04–1.62x), fewer candidates on 9 of 24.
+- The router wins by far on the OOD datasets whose queries lie far from
+  the base vectors and their centroids. Router alone, with query-aware
+  copies, and query-aware IVF:
+  - laion: 35,923, 25,606 and 322,096 (vanilla IVF 312,591);
+  - imagenet-align: 9,868, 7,770 and 190,759;
+  - coco: 5,382, 3,845 and 27,892.
+
+  With centroids from the learning queries ("Learning-set centroids"),
+  query-aware IVF reaches 7,977 on imagenet-align, but not on laion
+  (856,953) or coco (33,558 with split centroids). On llama and yi the
+  router with query-aware copies scans 3,183 and 4,893 against 2,685 and
+  5,836; with the router's cost counted, it beats query-aware IVF on
+  neither.
+- The router trained on base vectors (LIRA as published) does poorly on
+  the OOD datasets. On llama it needs 145,489 candidates with no copies
+  (vanilla IVF 32,564), and its loss on the test queries rises during
+  training (0.50 → 0.69) while its training loss falls. Over the 24
+  datasets, with its own copies, median 1.90x query-aware IVF.
 
 ## Hardware and software
 

@@ -91,5 +91,27 @@ def environment():
                 numba_threads=numba.get_num_threads())
 
 
+def thin(rows, step=0.005):
+    """Of rows sorted by cost, the ones that reach a higher recall than every
+    cheaper row, thinned to steps of recall: a row is kept if it is at least
+    step above the last kept, is the first to reach a recall target, or is
+    the highest recall reached."""
+    if not rows:
+        return []
+    top, targets = max(r["recall"] for r in rows), sorted(TARGETS)
+    out, last, t = [], -1.0, 0
+    for r in rows:
+        v = r["recall"]
+        if v <= last:
+            continue
+        first = t < len(targets) and v >= targets[t]
+        if v >= last + step or first or v == top:
+            out.append(r)
+            last = v
+            while t < len(targets) and last >= targets[t]:
+                t += 1
+    return out
+
+
 def caps_key(cap):
     return "none" if cap is None else f"{cap:.2f}"

@@ -1,0 +1,259 @@
+dataset,centroids,target,method,config,caps,size,ell,recall,candidates,faiss_recall,latency_ms,latency_quiet_ms,quiet_rounds,rounds,round_min_ms,round_max_ms,query_p50_ms,query_p99_ms,recorded_latency_ms,search,masses
+agnews-mxbai-1024-euclidean,base,0.9,hybrid,mass=plain R=78,3.00,1.0,12,0.9,11903.8,0.9,1.2103,1.2103,10,10,1.1809,1.2562,1.2083,1.7193,,preassigned,plain
+agnews-mxbai-1024-euclidean,base,0.9,hybrid,mass=residual1 R=63,3.00,1.0,12,0.9,11889.1,0.9,1.2032,1.2032,10,10,1.1846,1.2593,1.2053,1.7547,,preassigned,residual1
+agnews-mxbai-1024-euclidean,base,0.9,hybrid,mass=residual2 R=56,3.00,1.0,12,0.9,11882.3,0.9,1.2175,1.2175,10,10,1.1887,1.2673,1.2109,1.723,,preassigned,residual2
+agnews-mxbai-1024-euclidean,base,0.9,hybrid,mass=residual4 R=49,3.00,1.0,12,0.9,11875.5,0.9,1.1976,1.1976,10,10,1.1684,1.2443,1.1968,1.7197,,preassigned,residual4
+agnews-mxbai-1024-euclidean,base,0.9,hybrid,mass=None R=0,3.00,1.0,13,0.90509,12774.9,0.90509,1.3044,1.3044,10,10,1.2795,1.352,1.3021,1.8682,1.2418,preassigned,
+agnews-mxbai-1024-euclidean,base,0.9,ivf,,3.00,1.0,13,0.90509,12774.9,0.90509,1.3279,1.3279,10,10,1.2978,1.3666,1.317,1.8727,1.2418,search,
+agnews-mxbai-1024-euclidean,base,0.9,soar,lam=1.5,3.00,2.0,5,0.90371,10067.4,0.90371,1.0133,1.0133,10,10,0.9814,1.0599,1.0123,1.4749,0.999,search,
+agnews-mxbai-1024-euclidean,base,0.9,rairs,strict=False,3.00,1.3806,7,0.90155,9936.6,0.90155,1.0444,1.0444,10,10,1.024,1.0922,1.0385,1.5047,0.9834,search,
+agnews-mxbai-1024-euclidean,base,0.9,query-aware,ell_train=4 copies=507792,2.00 2.50 3.00,1.66,5,0.90016,7308.2,0.90016,0.7528,0.7528,10,10,0.7391,0.7987,0.7602,1.0515,0.7169,search,
+agnews-mxbai-1024-euclidean,base,0.95,hybrid,mass=plain R=295,3.00,1.0,27,0.95001,26504.8,0.95001,2.6577,2.6577,10,10,2.6338,2.7227,2.6742,3.3732,,preassigned,plain
+agnews-mxbai-1024-euclidean,base,0.95,hybrid,mass=residual1 R=183,3.00,1.0,27,0.95,26397.5,0.95,2.6427,2.6427,10,10,2.6132,2.7302,2.6614,3.3763,,preassigned,residual1
+agnews-mxbai-1024-euclidean,base,0.95,hybrid,mass=residual2 R=150,3.00,1.0,27,0.95,26365.9,0.95,2.6444,2.6444,10,10,2.6248,2.7141,2.6539,3.3601,,preassigned,residual2
+agnews-mxbai-1024-euclidean,base,0.95,hybrid,mass=residual4 R=123,3.00,1.0,27,0.95,26340.9,0.95,2.6331,2.6331,10,10,2.6079,2.6997,2.6435,3.3763,,preassigned,residual4
+agnews-mxbai-1024-euclidean,base,0.95,hybrid,mass=None R=0,3.00,1.0,28,0.95096,27201.7,0.95096,2.692,2.692,10,10,2.661,2.7809,2.6977,3.416,2.5814,preassigned,
+agnews-mxbai-1024-euclidean,base,0.95,ivf,,3.00,1.0,28,0.95096,27201.7,0.95096,2.7156,2.7156,10,10,2.681,2.7642,2.7211,3.4549,2.5814,search,
+agnews-mxbai-1024-euclidean,base,0.95,soar,lam=2.0,3.00,2.0,10,0.95063,19522.1,0.95063,1.9338,1.9338,10,10,1.9138,1.978,1.9347,2.6007,1.8614,search,
+agnews-mxbai-1024-euclidean,base,0.95,rairs,strict=True,3.00,2.0,10,0.95248,20999.8,0.95248,2.0897,2.0897,10,10,2.0697,2.1354,2.0897,2.9201,1.9833,search,
+agnews-mxbai-1024-euclidean,base,0.95,query-aware,ell_train=4 copies=661668,2.00,1.86,9,0.95008,14526.4,0.95008,1.4724,1.4724,10,10,1.4582,1.5107,1.4757,2.0352,,search,
+agnews-mxbai-1024-euclidean,base,0.95,query-aware,ell_train=4 copies=830932,2.50 3.00,2.08,8,0.95043,14285.5,0.95043,1.4415,1.4415,10,10,1.4254,1.5047,1.4441,2.0475,1.3693,search,
+arxiv-nomic-768-normalized,base,0.95,hybrid,mass=plain R=404,3.00,1.0,25,0.95,31398.8,0.95,2.4046,2.4046,10,10,2.3855,2.4181,2.4088,3.087,,preassigned,plain
+arxiv-nomic-768-normalized,base,0.95,hybrid,mass=residual1 R=187,3.00,1.0,25,0.95001,31185.9,0.95001,2.4102,2.4102,10,10,2.3894,2.4376,2.4157,3.1041,,preassigned,residual1
+arxiv-nomic-768-normalized,base,0.95,hybrid,mass=residual2 R=148,3.00,1.0,25,0.95,31148.0,0.95,2.3963,2.3963,10,10,2.3852,2.4205,2.4028,3.119,,preassigned,residual2
+arxiv-nomic-768-normalized,base,0.95,hybrid,mass=residual4 R=131,3.00,1.0,25,0.95001,31131.6,0.95001,2.4006,2.4006,10,10,2.3839,2.4341,2.4039,3.1145,,preassigned,residual4
+arxiv-nomic-768-normalized,base,0.95,hybrid,mass=None R=0,3.00,1.0,26,0.95186,32215.5,0.95186,2.468,2.468,10,10,2.4457,2.5885,2.4752,3.2157,3.5989,preassigned,
+arxiv-nomic-768-normalized,base,0.95,ivf,,3.00,1.0,26,0.95186,32215.5,0.95186,2.5085,2.5085,10,10,2.4981,2.565,2.5166,3.2462,3.5989,search,
+arxiv-nomic-768-normalized,base,0.95,soar,lam=1.5,3.00,2.0,10,0.95025,25165.2,0.95025,1.9605,1.9605,10,10,1.9478,1.9742,1.9467,2.7193,2.3818,search,
+arxiv-nomic-768-normalized,base,0.95,query-aware,ell_train=4 copies=1344643,2.00 2.50 3.00,2.0,9,0.95018,20024.7,0.95018,1.5469,1.5469,10,10,1.532,1.5704,1.5214,2.206,1.5994,search,
+ccnews-nomic-768-normalized,base,0.95,hybrid,mass=residual1 R=598,3.00,1.0,35,0.95003,27851.3,0.94999,2.0973,2.0973,10,10,2.0805,2.1494,2.0953,2.5389,,preassigned,residual1
+ccnews-nomic-768-normalized,base,0.95,hybrid,mass=residual2 R=367,3.00,1.0,35,0.95001,27633.8,0.94997,2.0741,2.0741,10,10,2.0542,2.0958,2.0652,2.507,,preassigned,residual2
+ccnews-nomic-768-normalized,base,0.95,hybrid,mass=residual4 R=288,3.00,1.0,35,0.95002,27560.7,0.94998,2.0797,2.0797,10,10,2.0658,2.1097,2.0757,2.5115,,preassigned,residual4
+ccnews-nomic-768-normalized,base,0.95,hybrid,mass=None R=0,3.00,1.0,36,0.95082,28047.3,0.95078,2.0886,2.0886,10,10,2.0687,2.1224,2.0849,2.5075,2.0763,preassigned,
+ccnews-nomic-768-normalized,base,0.95,ivf,,3.00,1.0,36,0.95082,28047.3,0.95078,2.1038,2.1038,10,10,2.0734,2.1468,2.1009,2.5171,2.0763,search,
+ccnews-nomic-768-normalized,base,0.95,soar,lam=1.5,3.00,2.0,13,0.951,20758.4,0.95096,1.5579,1.5579,10,10,1.5397,1.5887,1.5578,2.0017,1.6333,search,
+ccnews-nomic-768-normalized,base,0.95,rairs,strict=True,3.00,2.0,13,0.95185,22041.5,0.95181,1.6483,1.6483,10,10,1.6294,1.6971,1.6534,2.163,1.6776,search,
+ccnews-nomic-768-normalized,base,0.95,query-aware,ell_train=4 copies=425982,2.00,1.86,11,0.9502,14791.6,0.95016,1.1448,1.1448,10,10,1.1296,1.1691,1.1551,1.5237,,search,
+ccnews-nomic-768-normalized,base,0.95,query-aware,ell_train=4 copies=604300,2.50 3.00,2.22,9,0.95021,14244.4,0.95017,1.099,1.099,10,10,1.0765,1.1188,1.0907,1.7004,1.0889,search,
+coco-nomic-768-normalized,base,0.95,hybrid,mass=plain R=394,3.00,1.0,96,0.95007,43821.4,0.95007,3.1877,3.1877,10,10,3.1677,3.227,3.1756,3.6532,,preassigned,plain
+coco-nomic-768-normalized,base,0.95,hybrid,mass=residual1 R=374,3.00,1.0,96,0.95004,43809.6,0.95004,3.2012,3.2012,10,10,3.1867,3.2193,3.1856,3.6472,,preassigned,residual1
+coco-nomic-768-normalized,base,0.95,hybrid,mass=residual2 R=355,3.00,1.0,96,0.95003,43798.7,0.95003,3.2189,3.2189,10,10,3.2006,3.276,3.2089,3.6901,,preassigned,residual2
+coco-nomic-768-normalized,base,0.95,hybrid,mass=residual4 R=1746,3.00,1.0,93,0.95003,43661.7,0.95003,3.2024,3.2024,10,10,3.1769,3.218,3.1826,3.6612,,preassigned,residual4
+coco-nomic-768-normalized,base,0.95,hybrid,mass=None R=0,3.00,1.0,97,0.95039,43962.8,0.95039,3.2248,3.2248,10,10,3.2095,3.3287,3.2314,3.7252,3.3644,preassigned,
+coco-nomic-768-normalized,base,0.95,ivf,,3.00,1.0,97,0.95039,43962.8,0.95039,3.2064,3.2064,10,10,3.1955,3.2378,3.1974,3.6419,3.3644,search,
+coco-nomic-768-normalized,base,0.95,closure,eps=0.005,3.00,1.0323,96,0.95081,45534.3,0.95081,3.366,3.366,10,10,3.3557,3.4899,3.372,3.8671,3.7241,search,
+coco-nomic-768-normalized,base,0.95,spann,eps=0.02,3.00,1.006,96,0.95004,43700.7,0.95004,3.2639,3.2639,10,10,3.2462,3.2779,3.251,3.7147,3.4154,search,
+coco-nomic-768-normalized,base,0.95,query-aware,ell_train=4 copies=22588,1.50 2.00 2.50 3.00,1.08,88,0.95099,42595.0,0.95099,3.1632,3.1632,10,10,3.1528,3.178,3.1591,3.5882,3.7967,search,
+codesearchnet-jina-768-cosine,base,0.95,hybrid,mass=residual1 R=805,3.00,1.0,87,0.95,108611.5,0.95,8.2106,8.2106,10,10,8.1627,8.2641,8.1987,9.2796,,preassigned,residual1
+codesearchnet-jina-768-cosine,base,0.95,hybrid,mass=residual2 R=303,3.00,1.0,87,0.95,108141.4,0.95,8.1489,8.1489,10,10,8.0865,8.2355,8.1312,9.2371,,preassigned,residual2
+codesearchnet-jina-768-cosine,base,0.95,hybrid,mass=residual4 R=121,3.00,1.0,87,0.95,107971.8,0.95,8.2352,8.2352,10,10,8.1425,8.3098,8.2016,9.3403,,preassigned,residual4
+codesearchnet-jina-768-cosine,base,0.95,hybrid,mass=None R=0,3.00,1.0,88,0.95033,109108.8,0.95033,8.333,8.333,10,10,8.2666,8.3432,8.3009,9.4356,7.6168,preassigned,
+codesearchnet-jina-768-cosine,base,0.95,ivf,,3.00,1.0,88,0.95033,109108.8,0.95033,8.2173,8.2173,10,10,8.1899,8.3856,8.2185,9.3475,7.6168,search,
+codesearchnet-jina-768-cosine,base,0.95,soar,lam=1.5,3.00,2.0,17,0.95047,43450.3,0.95047,3.3333,3.3333,10,10,3.2884,3.3974,3.3167,4.3562,3.1874,search,
+codesearchnet-jina-768-cosine,base,0.95,query-aware,ell_train=4 copies=1346585,2.00,1.98,21,0.95038,45879.5,0.95038,3.4637,3.4637,10,10,3.4415,3.5879,3.4601,4.4553,,search,
+codesearchnet-jina-768-cosine,base,0.95,query-aware,ell_train=4 copies=2528283,3.00,2.84,14,0.95008,41468.5,0.95008,3.1386,3.1386,10,10,3.0698,3.1674,3.0905,4.2887,2.7869,search,
+cqadupstack-lemur-2048-ip,base,0.9,hybrid,mass=plain R=18630,3.00,1.0,237,0.90022,136981.8,0.90022,24.89,24.89,10,10,24.6879,25.113,24.9537,30.3023,,preassigned,plain
+cqadupstack-lemur-2048-ip,base,0.9,hybrid,mass=residual1 R=18136,3.00,1.0,237,0.90031,136683.6,0.90031,24.99,24.99,10,10,24.7778,25.09,25.0181,30.4084,,preassigned,residual1
+cqadupstack-lemur-2048-ip,base,0.9,hybrid,mass=residual2 R=17186,3.00,1.0,237,0.90008,136087.1,0.90008,24.8216,24.8216,10,10,24.606,24.908,24.8646,30.2399,,preassigned,residual2
+cqadupstack-lemur-2048-ip,base,0.9,hybrid,mass=residual4 R=28647,3.00,1.0,225,0.90027,135454.7,0.90027,24.4586,24.4586,10,10,24.2742,24.6119,24.5267,29.617,,preassigned,residual4
+cqadupstack-lemur-2048-ip,base,0.9,hybrid,mass=None R=0,3.00,1.0,258,0.90051,140961.4,0.90051,25.398,25.398,10,10,25.3196,25.5669,25.4707,31.4429,29.7868,preassigned,
+cqadupstack-lemur-2048-ip,base,0.9,ivf,,3.00,1.0,258,0.90051,140961.4,0.90051,25.7807,25.7807,10,10,25.6298,26.0092,25.8389,31.8066,29.7868,search,
+cqadupstack-lemur-2048-ip,base,0.9,soar,lam=2.0,3.00,2.0,154,0.90004,130974.7,0.90004,23.9484,23.9484,10,10,23.8122,24.0967,24.4257,33.7005,27.0425,search,
+cqadupstack-lemur-2048-ip,base,0.9,spann,eps=0.005,3.00,1.0,258,0.90051,140961.4,0.90051,25.7742,25.7742,10,10,25.6352,25.8575,25.8489,31.8317,28.799,search,
+cqadupstack-lemur-2048-ip,base,0.9,rairs,strict=False,3.00,1.3663,209,0.9001,138908.0,0.9001,25.7933,25.7933,10,10,25.6898,25.9555,26.062,33.2296,29.0518,search,
+cqadupstack-lemur-2048-ip,base,0.9,query-aware,ell_train=4 copies=448006,2.00,1.98,134,0.90005,126116.4,0.90005,22.9879,22.9879,10,10,22.8377,23.0673,23.1512,29.6722,24.7642,search,
+cqadupstack-lemur-2048-ip,base,0.9,query-aware,ell_train=4 copies=914298,3.00,3.0,68,0.90019,96595.9,0.90019,17.3292,17.3292,10,10,17.1918,17.4573,17.2331,23.9425,20.7403,search,
+cqadupstack-lemur-2048-ip,base,0.95,hybrid,mass=plain R=45252,3.00,1.0,313,0.95004,211985.7,0.95004,38.7774,38.7774,10,10,38.6009,38.9562,38.7189,45.1131,,preassigned,plain
+cqadupstack-lemur-2048-ip,base,0.95,hybrid,mass=residual1 R=56114,3.00,1.0,304,0.95007,211366.6,0.95007,38.2769,38.2769,10,10,37.9944,38.6516,38.2564,44.455,,preassigned,residual1
+cqadupstack-lemur-2048-ip,base,0.95,hybrid,mass=residual2 R=53175,3.00,1.0,305,0.95005,210610.0,0.95005,37.6949,37.6949,10,10,37.4416,38.0865,37.7233,43.6937,,preassigned,residual2
+cqadupstack-lemur-2048-ip,base,0.95,hybrid,mass=residual4 R=51764,3.00,1.0,304,0.95004,209299.9,0.95004,37.4449,37.4449,10,10,37.1282,37.7834,37.4269,43.5569,,preassigned,residual4
+cqadupstack-lemur-2048-ip,base,0.95,hybrid,mass=None R=0,3.00,1.0,352,0.95009,220643.2,0.95009,39.2124,39.2124,10,10,38.9441,39.4562,39.1207,46.3595,43.3179,preassigned,
+cqadupstack-lemur-2048-ip,base,0.95,ivf,,3.00,1.0,352,0.95009,220643.2,0.95009,39.3231,39.3231,10,10,39.1035,39.7249,39.3013,46.6117,43.3179,search,
+cqadupstack-lemur-2048-ip,base,0.95,soar,lam=2.0,3.00,2.0,218,0.95036,221772.1,0.95036,39.6964,39.6964,10,10,39.4632,40.0448,39.8543,49.8716,45.9723,search,
+cqadupstack-lemur-2048-ip,base,0.95,closure,eps=0.005,3.00,1.3422,311,0.95017,242595.6,0.95017,43.7791,43.7791,10,10,43.4618,43.8554,43.5217,54.7439,60.9396,search,
+cqadupstack-lemur-2048-ip,base,0.95,spann,eps=0.005,3.00,1.0,352,0.95009,220643.2,0.95009,39.2948,39.2948,10,10,39.1678,39.7959,39.3037,46.616,45.7036,search,
+cqadupstack-lemur-2048-ip,base,0.95,rairs,strict=False,3.00,1.3663,293,0.95035,231050.1,0.95035,41.7091,41.7091,10,10,41.4359,41.8916,41.6358,50.8447,49.0855,search,
+cqadupstack-lemur-2048-ip,base,0.95,query-aware,ell_train=1 copies=0,1.00 1.50 2.00 2.50,1.0,352,0.95009,220643.2,0.95009,39.3629,39.3629,10,10,39.1265,39.5402,39.2878,46.6498,,search,
+cqadupstack-lemur-2048-ip,base,0.95,query-aware,ell_train=4 copies=914298,3.00,3.0,135,0.95028,216477.8,0.95028,38.3528,38.3528,10,10,38.0211,38.4783,38.4805,45.4213,46.7947,search,
+cqadupstack-muvera-5120-ip,base,0.9,hybrid,mass=plain R=6888,3.00,1.0,144,0.90005,97332.5,0.90005,47.9942,47.9942,10,10,47.2933,48.5272,47.9723,56.5791,,preassigned,plain
+cqadupstack-muvera-5120-ip,base,0.9,hybrid,mass=residual1 R=12446,3.00,1.0,136,0.90013,96243.9,0.90013,47.9412,47.9412,10,10,46.7193,48.8236,47.8937,56.0517,,preassigned,residual1
+cqadupstack-muvera-5120-ip,base,0.9,hybrid,mass=residual2 R=14625,3.00,1.0,132,0.9001,95310.3,0.9001,47.7805,47.7805,10,10,47.0793,48.216,47.6552,55.767,,preassigned,residual2
+cqadupstack-muvera-5120-ip,base,0.9,hybrid,mass=residual4 R=12785,3.00,1.0,132,0.9,93919.9,0.9,47.3461,47.3461,10,10,46.4732,47.7285,47.1538,55.1164,,preassigned,residual4
+cqadupstack-muvera-5120-ip,base,0.9,hybrid,mass=None R=0,3.00,1.0,155,0.90064,99743.8,0.90064,49.0737,49.0737,10,10,48.6752,49.8887,49.1138,57.6225,63.6726,preassigned,
+cqadupstack-muvera-5120-ip,base,0.9,ivf,,3.00,1.0,155,0.90064,99743.8,0.90064,49.2577,49.2577,10,10,48.7865,49.567,49.1711,57.4768,63.6726,search,
+cqadupstack-muvera-5120-ip,base,0.9,soar,lam=2.0,3.00,2.0,68,0.90027,85852.7,0.90027,42.6192,42.6192,10,10,42.4331,44.2891,43.1827,51.7375,46.5057,search,
+cqadupstack-muvera-5120-ip,base,0.9,query-aware,ell_train=4 copies=438863,2.00,1.96,60,0.90048,65802.5,0.90048,32.7898,32.7898,10,10,32.3752,34.4119,33.0692,41.6413,34.9632,search,
+cqadupstack-muvera-5120-ip,base,0.9,query-aware,ell_train=4 copies=914298,3.00,3.0,34,0.90004,52806.6,0.90004,26.5907,26.5907,10,10,26.1248,28.182,26.5367,36.29,28.1397,search,
+cqadupstack-muvera-5120-ip,base,0.95,hybrid,mass=plain R=16286,3.00,1.0,225,0.95006,158416.6,0.95006,76.9099,76.9099,10,10,74.9428,79.2019,77.1374,87.8584,,preassigned,plain
+cqadupstack-muvera-5120-ip,base,0.95,hybrid,mass=residual1 R=23732,3.00,1.0,214,0.95007,155977.1,0.95007,77.1068,77.1068,10,10,75.3354,78.1512,76.9113,87.5601,,preassigned,residual1
+cqadupstack-muvera-5120-ip,base,0.95,hybrid,mass=residual2 R=39558,3.00,1.0,194,0.95012,153878.5,0.95012,76.9666,76.9666,10,10,73.7066,78.3983,76.559,87.026,,preassigned,residual2
+cqadupstack-muvera-5120-ip,base,0.95,hybrid,mass=residual4 R=33664,3.00,1.0,196,0.95005,151091.9,0.95005,75.5035,75.5035,10,10,74.5389,76.4923,75.458,85.3919,,preassigned,residual4
+cqadupstack-muvera-5120-ip,base,0.95,hybrid,mass=None R=0,3.00,1.0,245,0.95024,162217.6,0.95024,78.3735,78.3735,10,10,75.5371,79.4754,78.3308,89.1914,104.1829,preassigned,
+cqadupstack-muvera-5120-ip,base,0.95,ivf,,3.00,1.0,245,0.95024,162217.6,0.95024,77.8137,77.8137,10,10,75.7823,79.7739,77.8683,88.9997,104.1829,search,
+cqadupstack-muvera-5120-ip,base,0.95,soar,lam=2.0,3.00,2.0,121,0.95031,156701.1,0.95031,75.4771,75.4771,10,10,73.5141,79.8267,75.6655,88.0633,85.4638,search,
+cqadupstack-muvera-5120-ip,base,0.95,spann,eps=0.005,3.00,1.0,245,0.95024,162217.6,0.95024,77.2756,77.2756,10,10,75.5622,79.2567,77.6732,88.6611,104.4046,search,
+cqadupstack-muvera-5120-ip,base,0.95,rairs,strict=False,3.00,1.5097,177,0.95012,173348.6,0.95012,83.6915,83.6915,10,10,81.3626,88.294,83.7149,98.4824,107.8389,search,
+cqadupstack-muvera-5120-ip,base,0.95,query-aware,ell_train=4 copies=429720,2.00,1.94,123,0.95001,145198.5,0.95001,70.1771,70.1771,10,10,67.9445,72.7349,70.132,84.23,,search,
+cqadupstack-muvera-5120-ip,base,0.95,query-aware,ell_train=4 copies=886869,3.00,2.94,78,0.95,132626.9,0.95,64.8998,64.8998,10,10,63.243,66.5249,64.7809,79.4782,70.2462,search,
+glove-200-cosine,base,0.9,hybrid,mass=plain R=29742,3.00,1.0,185,0.90004,215862.0,0.90004,4.5599,4.5599,10,10,4.537,4.698,4.5622,5.1524,,preassigned,plain
+glove-200-cosine,base,0.9,hybrid,mass=residual1 R=34434,3.00,1.0,169,0.90001,203566.8,0.90001,4.2799,4.2799,10,10,4.2489,4.3884,4.2766,4.8292,,preassigned,residual1
+glove-200-cosine,base,0.9,hybrid,mass=residual2 R=47527,3.00,1.0,153,0.90021,199255.2,0.90021,4.1715,4.1715,10,10,4.1663,4.2487,4.1699,4.7094,,preassigned,residual2
+glove-200-cosine,base,0.9,hybrid,mass=residual4 R=50395,3.00,1.0,145,0.90005,193742.5,0.90005,4.0448,4.0448,10,10,4.0191,4.0513,4.0303,4.5439,,preassigned,residual4
+glove-200-cosine,base,0.9,hybrid,mass=None R=0,3.00,1.0,282,0.90017,291076.0,0.90017,6.101,6.101,10,10,6.0654,6.1866,6.1072,6.7625,5.3762,preassigned,
+glove-200-cosine,base,0.9,ivf,,3.00,1.0,282,0.90017,291076.0,0.90017,6.1195,6.1195,10,10,6.0983,6.1398,6.1147,6.7979,5.3762,search,
+glove-200-cosine,base,0.9,soar,lam=2.0,3.00,2.0,166,0.90038,274705.1,0.90038,5.7532,5.7532,10,10,5.7161,5.8095,5.7033,7.2857,16.9317,search,
+glove-200-cosine,base,0.9,spann,eps=0.005,3.00,1.0,282,0.90017,291076.1,0.90017,6.1128,6.1128,10,10,6.1006,6.1351,6.1071,6.7739,5.6362,search,
+glove-200-cosine,base,0.9,rairs,strict=True,3.00,2.0,144,0.90039,305760.6,0.90039,6.359,6.359,10,10,6.3201,6.3814,6.3416,7.3167,5.7153,search,
+glove-200-cosine,base,0.9,query-aware,ell_train=4 copies=1049412,2.00 2.50,1.88,94,0.90013,174126.0,0.90013,3.6265,3.6265,10,10,3.6029,3.6421,3.5936,4.3588,3.3221,search,
+glove-200-cosine,base,0.9,query-aware,ell_train=4 copies=2265776,3.00,2.9,56,0.90026,173710.5,0.90026,3.6176,3.6176,10,10,3.5832,3.761,3.5864,4.6441,3.3713,search,
+glove-200-cosine,base,0.95,hybrid,mass=plain R=60079,3.00,1.0,326,0.95001,391506.8,0.95001,8.4221,8.4221,10,10,8.319,8.4783,8.4064,9.0573,,preassigned,plain
+glove-200-cosine,base,0.95,hybrid,mass=residual1 R=67548,3.00,1.0,302,0.95012,370058.8,0.95012,7.8781,7.8781,10,10,7.7615,7.9276,7.8532,8.4747,,preassigned,residual1
+glove-200-cosine,base,0.95,hybrid,mass=residual2 R=60079,3.00,1.0,301,0.95,362171.8,0.95,7.8314,7.8314,10,10,7.7079,7.9701,7.8273,8.4583,,preassigned,residual2
+glove-200-cosine,base,0.95,hybrid,mass=residual4 R=53435,3.00,1.0,300,0.95012,355208.8,0.95012,7.5281,7.5281,10,10,7.4946,7.5987,7.5221,8.1421,,preassigned,residual4
+glove-200-cosine,base,0.95,hybrid,mass=None R=0,3.00,1.0,454,0.95003,485669.7,0.95003,10.4053,10.4053,10,10,10.2945,10.4893,10.4195,11.2659,9.0218,preassigned,
+glove-200-cosine,base,0.95,ivf,,3.00,1.0,454,0.95003,485669.7,0.95003,10.3968,10.3968,10,10,10.3025,10.4782,10.4189,11.1792,9.0218,search,
+glove-200-cosine,base,0.95,soar,lam=2.0,3.00,2.0,301,0.95006,511778.0,0.95006,10.6148,10.6148,10,10,10.509,10.9127,10.5845,12.4153,9.579,search,
+glove-200-cosine,base,0.95,spann,eps=0.005,3.00,1.0,454,0.95003,485669.9,0.95003,10.5012,10.5012,10,10,10.4313,10.618,10.5365,11.3257,9.1805,search,
+glove-200-cosine,base,0.95,query-aware,ell_train=4 copies=357754,1.50 2.00 2.50 3.00,1.3,291,0.9501,369638.4,0.9501,8.0071,8.0071,10,10,7.9038,8.2225,8.0058,8.9846,6.9169,search,
+hotpotqa-harrier-640-normalized,base,0.9,hybrid,mass=plain R=9898,3.00,1.0,83,0.90006,200585.8,0.90006,12.6175,12.6175,10,10,12.451,12.9965,12.6205,14.3694,,preassigned,plain
+hotpotqa-harrier-640-normalized,base,0.9,hybrid,mass=residual1 R=10230,3.00,1.0,80,0.90001,193956.0,0.90001,12.2738,12.2738,10,10,12.1206,12.5091,12.2497,13.8756,,preassigned,residual1
+hotpotqa-harrier-640-normalized,base,0.9,hybrid,mass=residual2 R=12470,3.00,1.0,78,0.90004,191439.5,0.90004,12.1424,12.1424,10,10,12.0097,12.1751,12.083,13.7078,,preassigned,residual2
+hotpotqa-harrier-640-normalized,base,0.9,hybrid,mass=residual4 R=17346,3.00,1.0,74,0.90002,186736.7,0.90002,11.8604,11.8604,10,10,11.7067,11.9835,11.8233,13.4769,,preassigned,residual4
+hotpotqa-harrier-640-normalized,base,0.9,hybrid,mass=None R=0,3.00,1.0,94,0.9006,217330.1,0.9006,13.6672,13.6672,10,10,13.4965,13.9667,13.6406,15.5157,12.3743,preassigned,
+hotpotqa-harrier-640-normalized,base,0.9,ivf,,3.00,1.0,94,0.9006,217330.1,0.9006,13.6646,13.6646,10,10,13.5122,14.1912,13.6628,15.532,12.3743,search,
+hotpotqa-harrier-640-normalized,base,0.9,soar,lam=2.0,3.00,2.0,36,0.90135,164946.4,0.90135,10.4206,10.4206,10,10,10.3065,10.5329,10.354,13.3844,10.5256,search,
+hotpotqa-harrier-640-normalized,base,0.9,query-aware,ell_train=4 copies=2197998,1.50 2.00 2.50 3.00,1.42,34,0.90008,118204.7,0.90008,7.4939,7.4939,10,10,7.4603,7.681,7.395,10.1711,6.9051,search,
+hotpotqa-harrier-640-normalized,base,0.95,hybrid,mass=plain R=32474,3.00,1.0,186,0.95002,457097.4,0.95002,27.3221,27.3221,10,10,27.1942,27.7709,27.3826,29.6739,,preassigned,plain
+hotpotqa-harrier-640-normalized,base,0.95,hybrid,mass=residual1 R=53275,3.00,1.0,171,0.95004,439217.8,0.95004,26.1889,26.1889,10,10,26.0208,26.5053,26.1655,28.394,,preassigned,residual1
+hotpotqa-harrier-640-normalized,base,0.95,hybrid,mass=residual2 R=53275,3.00,1.0,167,0.95003,430348.2,0.95003,25.7618,25.7618,10,10,25.6315,25.9223,25.7485,27.7783,,preassigned,residual2
+hotpotqa-harrier-640-normalized,base,0.95,hybrid,mass=residual4 R=62833,3.00,1.0,157,0.95001,416044.1,0.95001,25.0405,25.0405,10,10,24.7736,25.2539,25.0137,27.1467,,preassigned,residual4
+hotpotqa-harrier-640-normalized,base,0.95,hybrid,mass=None R=0,3.00,1.0,216,0.95005,501827.2,0.95005,30.0481,30.0481,10,10,29.8291,30.4057,30.0581,32.7643,44.6711,preassigned,
+hotpotqa-harrier-640-normalized,base,0.95,ivf,,3.00,1.0,216,0.95005,501827.2,0.95005,29.9252,29.9252,10,10,29.8604,30.8065,30.1073,32.6205,44.6711,search,
+hotpotqa-harrier-640-normalized,base,0.95,soar,lam=2.0,3.00,2.0,78,0.95006,360978.5,0.95006,21.7045,21.7045,10,10,21.5296,22.0686,21.4792,27.2039,20.5021,search,
+hotpotqa-harrier-640-normalized,base,0.95,query-aware,ell_train=4 copies=2302664,1.50 2.00 2.50 3.00,1.44,79,0.95004,290599.2,0.95004,17.5028,17.5028,10,10,17.3509,17.7122,17.2975,22.5282,16.2888,search,
+imagenet-align-640-normalized,base,0.9,hybrid,mass=plain R=2550,3.00,1.0,166,0.90001,181389.0,0.9,11.0969,11.0969,10,10,11.0113,11.1702,11.0562,11.9388,,preassigned,plain
+imagenet-align-640-normalized,base,0.9,hybrid,mass=residual1 R=2550,3.00,1.0,166,0.90001,181390.0,0.9,11.1847,11.1847,10,10,11.145,11.3484,11.1807,12.0722,,preassigned,residual1
+imagenet-align-640-normalized,base,0.9,hybrid,mass=residual2 R=2550,3.00,1.0,166,0.90004,181401.6,0.90003,11.1488,11.1488,10,10,11.0734,11.2677,11.1405,11.9738,,preassigned,residual2
+imagenet-align-640-normalized,base,0.9,hybrid,mass=residual4 R=8540,3.00,1.0,160,0.90003,181013.3,0.90002,11.4215,11.4215,10,10,11.2543,11.5149,11.3689,12.217,,preassigned,residual4
+imagenet-align-640-normalized,base,0.9,hybrid,mass=None R=0,3.00,1.0,173,0.90038,186315.1,0.90037,11.3657,11.3657,10,10,11.2794,11.5572,11.362,12.208,11.6608,preassigned,
+imagenet-align-640-normalized,base,0.9,ivf,,3.00,1.0,173,0.90038,186315.1,0.90037,11.3668,11.3668,10,10,11.2826,11.4192,11.3319,12.1665,11.6608,search,
+imagenet-align-640-normalized,base,0.9,closure,eps=0.005,3.00,1.0427,169,0.90042,198256.6,0.90041,12.4005,12.4005,10,10,12.352,12.4634,12.3818,13.2946,13.213,search,
+imagenet-align-640-normalized,base,0.9,spann,eps=0.2,3.00,1.0125,171,0.90031,185013.5,0.9003,11.5754,11.5754,10,10,11.4981,11.678,11.5611,12.4049,11.7098,search,
+imagenet-align-640-normalized,base,0.9,query-aware,ell_train=1 copies=0,1.00 1.50 2.00 2.50 3.00,1.0,173,0.90038,186315.1,0.90037,11.3293,11.3293,10,10,11.2491,11.3787,11.2976,12.1121,11.44,search,
+imagenet-align-640-normalized,base,0.95,hybrid,mass=plain R=3632,3.00,1.0,243,0.95003,262135.2,0.95002,16.4197,16.4197,10,10,16.2419,16.6701,16.4318,17.5524,,preassigned,plain
+imagenet-align-640-normalized,base,0.95,hybrid,mass=residual1 R=3527,3.00,1.0,243,0.95,262036.9,0.94999,16.173,16.173,10,10,15.8841,16.3842,16.1456,17.2166,,preassigned,residual1
+imagenet-align-640-normalized,base,0.95,hybrid,mass=residual2 R=3527,3.00,1.0,243,0.95001,262066.8,0.95,16.2842,16.2842,10,10,16.114,16.5266,16.3233,17.3292,,preassigned,residual2
+imagenet-align-640-normalized,base,0.95,hybrid,mass=residual4 R=3135,3.00,1.0,243,0.95,261762.0,0.94999,16.3522,16.3522,10,10,16.2035,16.3851,16.3134,17.4452,,preassigned,residual4
+imagenet-align-640-normalized,base,0.95,hybrid,mass=None R=0,3.00,1.0,248,0.95017,263913.4,0.95016,16.7542,16.7542,10,10,16.6631,16.9946,16.7896,17.8588,16.2472,preassigned,
+imagenet-align-640-normalized,base,0.95,ivf,,3.00,1.0,248,0.95017,263913.4,0.95016,16.6005,16.6005,10,10,16.3887,16.7502,16.582,17.613,16.2472,search,
+imagenet-align-640-normalized,base,0.95,closure,eps=0.005,3.00,1.0427,245,0.95014,281056.6,0.95013,17.269,17.269,10,10,17.0135,17.471,17.2518,18.2996,17.4701,search,
+imagenet-align-640-normalized,base,0.95,spann,eps=0.02,3.00,1.0015,247,0.9501,263013.0,0.95009,16.713,16.713,10,10,16.5358,17.1109,16.7271,17.7903,16.5781,search,
+imagenet-align-640-normalized,base,0.95,query-aware,ell_train=1 copies=0,1.00 1.50 2.00 2.50 3.00,1.0,248,0.95017,263913.4,0.95016,16.6277,16.6277,10,10,16.4173,16.7262,16.5747,17.6785,16.2325,search,
+imagenet-clip-512-normalized,base,0.9,hybrid,mass=plain R=697,3.00,1.0,6,0.9,8213.2,0.89998,0.4577,0.4577,10,10,0.4501,0.4661,0.451,0.6636,,preassigned,plain
+imagenet-clip-512-normalized,base,0.9,hybrid,mass=residual1 R=234,3.00,1.0,6,0.9,7753.3,0.89998,0.4286,0.4286,10,10,0.4226,0.4405,0.4236,0.6372,,preassigned,residual1
+imagenet-clip-512-normalized,base,0.9,hybrid,mass=residual2 R=191,3.00,1.0,6,0.90001,7710.8,0.89999,0.4358,0.4358,10,10,0.4304,0.4535,0.4292,0.6456,,preassigned,residual2
+imagenet-clip-512-normalized,base,0.9,hybrid,mass=residual4 R=180,3.00,1.0,6,0.9,7700.0,0.89998,0.4348,0.4348,10,10,0.4272,0.4442,0.4282,0.6458,,preassigned,residual4
+imagenet-clip-512-normalized,base,0.9,hybrid,mass=None R=0,3.00,1.0,7,0.91502,8768.3,0.915,0.4794,0.4794,10,10,0.4736,0.4933,0.4718,0.7122,0.4516,preassigned,
+imagenet-clip-512-normalized,base,0.9,ivf,,3.00,1.0,7,0.91502,8768.3,0.915,0.4848,0.4848,10,10,0.4775,0.4919,0.4776,0.711,0.4516,search,
+imagenet-clip-512-normalized,base,0.9,top-r,r=2,3.00,2.0,3,0.90176,8096.1,0.90174,0.4478,0.4478,10,10,0.4433,0.4555,0.4364,0.7099,0.4254,search,
+imagenet-clip-512-normalized,base,0.9,soar,lam=1.0,3.00,2.0,3,0.90314,7764.4,0.90312,0.4299,0.4299,10,10,0.4207,0.4493,0.4202,0.6669,0.432,search,
+imagenet-clip-512-normalized,base,0.9,closure,eps=0.005,3.00,1.0483,6,0.90462,7957.7,0.9046,0.4451,0.4451,10,10,0.4398,0.4541,0.4371,0.6663,0.4176,search,
+imagenet-clip-512-normalized,base,0.9,spann,eps=0.01,3.00,1.0015,6,0.90004,7531.8,0.90002,0.4258,0.4258,10,10,0.4194,0.443,0.4193,0.6411,0.3967,search,
+imagenet-clip-512-normalized,base,0.9,rairs,strict=False,3.00,1.3731,4,0.90237,7099.7,0.90235,0.4007,0.4007,10,10,0.3943,0.4053,0.3921,0.6035,1.5106,search,
+imagenet-clip-512-normalized,base,0.9,query-aware,ell_train=2 copies=589336,1.50 2.00 2.50 3.00,1.46,3,0.90019,5309.4,0.90017,0.3139,0.3139,10,10,0.3089,0.3189,0.3122,0.426,0.3197,search,
+imagenet-clip-512-normalized,base,0.95,hybrid,mass=residual4 R=1185,3.00,1.0,11,0.95,14804.3,0.94998,0.7903,0.7903,10,10,0.7837,0.7998,0.7807,1.1219,,preassigned,residual4
+imagenet-clip-512-normalized,base,0.95,hybrid,mass=None R=0,3.00,1.0,12,0.95398,14849.7,0.95398,0.7907,0.7907,10,10,0.7871,0.7974,0.7802,1.1271,0.7311,preassigned,
+imagenet-clip-512-normalized,base,0.95,ivf,,3.00,1.0,12,0.95398,14849.7,0.95396,0.7764,0.7764,10,10,0.7728,0.7851,0.7663,1.1089,0.7311,search,
+imagenet-clip-512-normalized,base,0.95,spann,eps=0.05,3.00,1.0082,11,0.95017,13738.8,0.95015,0.7383,0.7383,10,10,0.7292,0.7469,0.7275,1.0629,0.7023,search,
+imagenet-clip-512-normalized,base,0.95,rairs,strict=False,3.00,1.3731,7,0.95006,12442.6,0.95002,0.6702,0.6702,10,10,0.6656,0.6861,0.6618,0.9755,1.8964,search,
+imagenet-clip-512-normalized,base,0.95,query-aware,ell_train=2 copies=768700,2.00,1.6,5,0.95033,9718.1,0.9503,0.5253,0.5253,10,10,0.5206,0.5346,0.5208,0.7227,,search,
+imagenet-clip-512-normalized,base,0.95,query-aware,ell_train=2 copies=1306790,2.50 3.00,2.02,4,0.95016,9520.6,0.95011,0.5086,0.5086,10,10,0.5054,0.5253,0.5021,0.8031,0.5023,search,
+inaturalist-resnet-2048-cosine,base,0.95,hybrid,mass=residual1 R=687,3.00,1.0,17,0.95,13530.7,0.95,2.6806,2.6806,10,10,2.6626,2.6894,2.6489,3.6841,,preassigned,residual1
+inaturalist-resnet-2048-cosine,base,0.95,hybrid,mass=residual2 R=389,3.00,1.0,17,0.95,13242.0,0.95,2.6388,2.6388,10,10,2.6085,2.6515,2.6058,3.6441,,preassigned,residual2
+inaturalist-resnet-2048-cosine,base,0.95,hybrid,mass=residual4 R=266,3.00,1.0,17,0.95003,13123.0,0.95003,2.6227,2.6227,10,10,2.6051,2.6618,2.5954,3.6423,,preassigned,residual4
+inaturalist-resnet-2048-cosine,base,0.95,hybrid,mass=None R=0,3.00,1.0,18,0.95356,13590.4,0.95356,2.7064,2.7064,10,10,2.6936,2.7261,2.6738,3.7585,2.6319,preassigned,
+inaturalist-resnet-2048-cosine,base,0.95,ivf,,3.00,1.0,18,0.95356,13590.4,0.95356,2.7075,2.7075,10,10,2.6847,2.7309,2.6715,3.7638,2.6319,search,
+inaturalist-resnet-2048-cosine,base,0.95,soar,lam=1.5,3.00,2.0,8,0.95163,12193.8,0.95163,2.4234,2.4234,10,10,2.3987,2.4331,2.4074,3.4741,2.3406,search,
+inaturalist-resnet-2048-cosine,base,0.95,spann,eps=0.5,3.00,1.1381,15,0.95294,12715.4,0.95294,2.5332,2.5332,10,10,2.5033,2.5418,2.5191,3.6777,2.5612,search,
+inaturalist-resnet-2048-cosine,base,0.95,rairs,strict=False,3.00,1.4672,11,0.95588,12696.5,0.95588,2.5567,2.5567,10,10,2.5447,2.5674,2.5503,3.623,2.4706,search,
+inaturalist-resnet-2048-cosine,base,0.95,query-aware,ell_train=4 copies=429140,2.00 2.50 3.00,1.86,7,0.95016,9201.3,0.95016,1.8528,1.8528,10,10,1.8363,1.8615,1.8733,2.6772,1.8908,search,
+laion-clip-512-normalized,base,0.95,hybrid,mass=plain R=2082,3.00,1.0,454,0.95,413260.3,0.94994,21.6158,21.6158,10,10,21.0872,21.9654,21.4772,22.7082,,preassigned,plain
+laion-clip-512-normalized,base,0.95,hybrid,mass=residual1 R=2082,3.00,1.0,454,0.95,413267.0,0.94994,21.4584,21.4584,10,10,20.9709,21.7755,21.3391,22.7365,,preassigned,residual1
+laion-clip-512-normalized,base,0.95,hybrid,mass=residual2 R=2022,3.00,1.0,454,0.95,413249.5,0.94994,21.5589,21.5589,10,10,21.086,21.9525,21.42,22.8168,,preassigned,residual2
+laion-clip-512-normalized,base,0.95,hybrid,mass=residual4 R=1965,3.00,1.0,454,0.95,413234.7,0.94994,21.3889,21.3889,10,10,20.974,21.9009,21.4112,22.6896,,preassigned,residual4
+laion-clip-512-normalized,base,0.95,hybrid,mass=None R=0,3.00,1.0,456,0.95032,414268.8,0.95026,21.5514,21.5514,10,10,21.0774,21.954,21.4157,22.8758,19.4757,preassigned,
+laion-clip-512-normalized,base,0.95,ivf,,3.00,1.0,456,0.95032,414268.8,0.95026,21.5995,21.5995,10,10,21.1691,21.992,21.5281,22.9555,19.4757,search,
+laion-clip-512-normalized,base,0.95,closure,eps=0.005,3.00,1.0706,447,0.95005,444941.3,0.94999,23.111,23.111,10,10,22.6952,23.7199,23.1104,24.4062,21.0284,search,
+laion-clip-512-normalized,base,0.95,spann,eps=0.2,3.00,1.0122,450,0.95039,410903.3,0.95033,21.6085,21.6085,10,10,21.1281,22.0444,21.5319,22.8453,20.5572,search,
+laion-clip-512-normalized,base,0.95,query-aware,ell_train=1 copies=0,1.00 1.50 2.00 2.50 3.00,1.0,456,0.95032,414268.8,0.95026,21.5622,21.5622,10,10,21.256,21.9624,21.5396,22.9299,19.5553,search,
+llama-128-ip,base,0.9,hybrid,mass=plain R=3067,3.00,1.0,0,0.90068,3067.0,0.90068,0.0477,0.0477,8,10,0.0476,0.048,0.0476,0.0543,,preassigned,plain
+llama-128-ip,base,0.9,hybrid,mass=residual1 R=2633,3.00,1.0,1,0.90016,3037.1,0.90016,0.0523,0.0524,4,10,0.0513,0.0527,0.0519,0.0603,,preassigned,residual1
+llama-128-ip,base,0.9,hybrid,mass=residual2 R=2318,3.00,1.0,2,0.90072,3144.8,0.90072,0.0534,0.0534,8,10,0.0531,0.0545,0.0531,0.0638,,preassigned,residual2
+llama-128-ip,base,0.9,hybrid,mass=residual4 R=2502,3.00,1.0,2,0.90063,3345.0,0.90063,0.0554,0.0554,10,10,0.0547,0.0558,0.0549,0.0656,,preassigned,residual4
+llama-128-ip,base,0.9,hybrid,mass=None R=0,3.00,1.0,69,0.90129,32564.5,0.90129,0.4214,0.4214,10,10,0.4057,0.4281,0.4124,0.5671,0.5221,preassigned,
+llama-128-ip,base,0.9,ivf,,3.00,1.0,69,0.90129,32564.5,0.90129,0.4324,0.4324,10,10,0.4118,0.451,0.4242,0.5757,0.5221,search,
+llama-128-ip,base,0.9,closure,eps=0.005,3.00,1.0645,67,0.90075,33456.5,0.90075,0.4441,0.4441,10,10,0.4243,0.4514,0.4349,0.5873,0.5527,search,
+llama-128-ip,base,0.9,spann,eps=0.02,3.00,1.0034,68,0.90014,32192.1,0.90014,0.4241,0.4241,10,10,0.4115,0.4297,0.4168,0.5669,0.5849,search,
+llama-128-ip,base,0.9,rairs,strict=False,3.00,1.5367,48,0.90232,33692.8,0.90232,0.455,0.455,10,10,0.4389,0.4642,0.4438,0.5968,0.4852,search,
+llama-128-ip,base,0.9,query-aware,ell_train=1 copies=174706,2.00 2.50 3.00,1.68,1,0.9006,1761.3,0.9006,0.0432,0.0435,1,10,0.0427,0.0435,0.0429,0.0558,0.0563,search,
+llama-128-ip,base,0.95,hybrid,mass=plain R=4609,3.00,1.0,1,0.95114,4961.1,0.95114,0.0689,0.069,7,10,0.0679,0.0725,0.069,0.079,,preassigned,plain
+llama-128-ip,base,0.95,hybrid,mass=residual1 R=4058,3.00,1.0,2,0.95022,4821.3,0.95022,0.0659,0.0658,8,10,0.0653,0.0698,0.0659,0.0773,,preassigned,residual1
+llama-128-ip,base,0.95,hybrid,mass=residual2 R=3956,3.00,1.0,2,0.95008,4752.3,0.95008,0.0666,0.0666,8,10,0.0661,0.0673,0.0662,0.0776,,preassigned,residual2
+llama-128-ip,base,0.95,hybrid,mass=residual4 R=3760,3.00,1.0,3,0.95142,4993.2,0.95142,0.0688,0.0687,5,10,0.0679,0.0696,0.0682,0.0823,,preassigned,residual4
+llama-128-ip,base,0.95,hybrid,mass=None R=0,3.00,1.0,103,0.95014,49043.5,0.95014,0.6919,0.6919,10,10,0.6515,0.75,0.6814,0.862,0.7908,preassigned,
+llama-128-ip,base,0.95,ivf,,3.00,1.0,103,0.95014,49043.5,0.95014,0.7153,0.7153,10,10,0.6673,0.7612,0.6971,0.8808,0.7908,search,
+llama-128-ip,base,0.95,soar,lam=1.5,3.00,2.0,59,0.95081,56639.1,0.95081,0.7932,0.7932,10,10,0.7569,0.8335,0.7845,0.9449,0.887,search,
+llama-128-ip,base,0.95,closure,eps=0.005,3.00,1.0645,101,0.95076,50948.3,0.95076,0.7509,0.7509,10,10,0.6865,0.7749,0.7274,0.9042,0.8328,search,
+llama-128-ip,base,0.95,spann,eps=0.02,3.00,1.0034,102,0.95003,48726.9,0.95003,0.7078,0.7078,10,10,0.6608,0.7511,0.6887,0.8733,0.6807,search,
+llama-128-ip,base,0.95,rairs,strict=False,3.00,1.5367,74,0.9509,52786.9,0.9509,0.7615,0.7615,10,10,0.7149,0.7964,0.7412,0.928,0.788,search,
+llama-128-ip,base,0.95,query-aware,ell_train=1 copies=231228,2.00 2.50 3.00,1.9,1,0.95187,2734.5,0.95187,0.0521,0.0527,4,10,0.0515,0.0533,0.0523,0.0709,0.0717,search,
+msmarco-qwen-1024-normalized,base,0.9,hybrid,mass=plain R=1606,3.00,1.0,19,0.9,64024.4,0.9,6.1513,6.1513,10,10,6.1275,6.2207,6.1434,7.7101,,preassigned,plain
+msmarco-qwen-1024-normalized,base,0.9,hybrid,mass=residual1 R=993,3.00,1.0,19,0.9,63415.3,0.9,6.1194,6.1194,10,10,6.0742,6.2393,6.128,7.6954,,preassigned,residual1
+msmarco-qwen-1024-normalized,base,0.9,hybrid,mass=residual2 R=896,3.00,1.0,19,0.90001,63319.3,0.90001,6.097,6.097,10,10,6.0756,6.1807,6.0951,7.6442,,preassigned,residual2
+msmarco-qwen-1024-normalized,base,0.9,hybrid,mass=residual4 R=896,3.00,1.0,19,0.9,63319.8,0.9,6.0858,6.0858,10,10,6.0579,6.1096,6.072,7.6077,,preassigned,residual4
+msmarco-qwen-1024-normalized,base,0.9,hybrid,mass=None R=0,3.00,1.0,20,0.90219,65589.0,0.90219,6.2983,6.2983,10,10,6.2403,6.3209,6.2964,7.8966,6.364,preassigned,
+msmarco-qwen-1024-normalized,base,0.9,ivf,,3.00,1.0,20,0.90219,65589.0,0.90219,6.2848,6.2848,10,10,6.2382,6.3162,6.2798,7.8616,6.364,search,
+msmarco-qwen-1024-normalized,base,0.9,soar,lam=2.0,3.00,2.0,7,0.90222,45614.3,0.90222,4.5363,4.5363,10,10,4.506,4.5815,4.4733,6.2069,5.687,search,
+msmarco-qwen-1024-normalized,base,0.9,rairs,strict=True,3.00,2.0,7,0.90714,49042.6,0.90714,4.8498,4.8498,10,10,4.8141,4.9668,4.8101,6.7001,5.5417,search,
+msmarco-qwen-1024-normalized,base,0.9,query-aware,ell_train=4 copies=7779924,2.00,1.88,6,0.90057,33166.5,0.90057,3.3852,3.3852,10,10,3.3421,3.4423,3.3436,4.9898,4.2734,search,
+msmarco-qwen-1024-normalized,base,0.9,query-aware,ell_train=2 copies=14322133,3.00,2.62,4,0.90019,32438.1,0.90019,3.3181,3.3181,10,10,3.2772,3.4062,3.2672,5.4516,5.2578,search,
+yandex-200-cosine,base,0.9,hybrid,mass=residual4 R=1700,3.00,1.0,47,0.9,47610.1,0.9,1.0105,1.0105,10,10,1.0064,1.0226,1.0041,1.202,,preassigned,residual4
+yandex-200-cosine,base,0.9,hybrid,mass=None R=0,3.00,1.0,49,0.90018,47908.1,0.90018,1.013,1.013,10,10,0.9931,1.0426,1.0071,1.2126,0.9601,preassigned,
+yandex-200-cosine,base,0.9,ivf,,3.00,1.0,49,0.90018,47908.1,0.90018,1.0237,1.0237,10,10,1.0152,1.0347,1.0175,1.2232,0.9601,search,
+yandex-200-cosine,base,0.9,soar,lam=2.0,3.00,2.0,21,0.90236,40483.2,0.90236,0.8612,0.8612,10,10,0.8529,0.8674,0.8545,1.0845,0.7582,search,
+yandex-200-cosine,base,0.9,rairs,strict=True,3.00,2.0,21,0.9003,43401.5,0.9003,0.9336,0.9336,10,10,0.9186,0.9565,0.9269,1.1664,0.8147,search,
+yandex-200-cosine,base,0.9,query-aware,ell_train=4 copies=960000,2.00,1.96,13,0.9008,21669.0,0.9008,0.4815,0.4815,10,10,0.4792,0.4879,0.4744,0.6841,0.4348,search,
+yandex-200-cosine,base,0.9,query-aware,ell_train=4 copies=1560000,3.00,2.56,9,0.90013,19666.6,0.90013,0.4404,0.4404,10,10,0.4348,0.4424,0.4344,0.6387,0.4097,search,
+yandex-200-cosine,base,0.95,hybrid,mass=plain R=619,3.00,1.0,101,0.95,98867.1,0.95,2.1763,2.1763,10,10,2.1184,2.1847,2.1427,2.5568,,preassigned,plain
+yandex-200-cosine,base,0.95,hybrid,mass=residual1 R=213,3.00,1.0,101,0.95,98501.7,0.95,2.1571,2.1571,10,10,2.1058,2.176,2.1264,2.5463,,preassigned,residual1
+yandex-200-cosine,base,0.95,hybrid,mass=residual2 R=3926,3.00,1.0,97,0.95005,98063.6,0.95005,2.1554,2.1554,10,10,2.0965,2.1653,2.1147,2.5217,,preassigned,residual2
+yandex-200-cosine,base,0.95,hybrid,mass=residual4 R=2777,3.00,1.0,97,0.95002,97030.2,0.95002,2.0998,2.0998,10,10,2.0651,2.1841,2.0795,2.493,,preassigned,residual4
+yandex-200-cosine,base,0.95,hybrid,mass=None R=0,3.00,1.0,102,0.95062,99283.4,0.95062,2.1728,2.1728,10,10,2.1148,2.1837,2.1371,2.5512,1.7888,preassigned,
+yandex-200-cosine,base,0.95,ivf,,3.00,1.0,102,0.95062,99283.4,0.95062,2.1982,2.1982,10,10,2.1404,2.2137,2.1632,2.576,1.7888,search,
+yandex-200-cosine,base,0.95,soar,lam=2.0,3.00,2.0,40,0.95003,77105.4,0.95003,1.6712,1.6712,10,10,1.6251,1.6742,1.6443,2.042,1.4079,search,
+yandex-200-cosine,base,0.95,query-aware,ell_train=4 copies=980000,2.00,1.98,26,0.95049,44306.8,0.95049,1.0015,1.0015,10,10,0.967,1.0042,0.9719,1.3925,,search,
+yandex-200-cosine,base,0.95,query-aware,ell_train=4 copies=1880000,3.00,2.88,16,0.95016,39791.9,0.95016,0.8757,0.8757,10,10,0.8498,0.8802,0.8542,1.2747,0.7469,search,
+yi-128-ip,base,0.9,hybrid,mass=plain R=5003,3.00,1.0,8,0.90082,7648.2,0.90082,0.1017,0.1017,8,10,0.101,0.1063,0.1001,0.1413,,preassigned,plain
+yi-128-ip,base,0.9,hybrid,mass=residual1 R=4107,3.00,1.0,8,0.90048,6900.6,0.90048,0.0923,0.0923,8,10,0.0908,0.0998,0.0908,0.1305,,preassigned,residual1
+yi-128-ip,base,0.9,hybrid,mass=residual2 R=4007,3.00,1.0,7,0.90072,6487.5,0.90072,0.092,0.092,8,10,0.091,0.0983,0.0903,0.1269,,preassigned,residual2
+yi-128-ip,base,0.9,hybrid,mass=residual4 R=3631,3.00,1.0,7,0.90026,6167.0,0.90026,0.0877,0.0885,6,10,0.0866,0.0908,0.0853,0.1224,,preassigned,residual4
+yi-128-ip,base,0.9,hybrid,mass=None R=0,3.00,1.0,55,0.90184,23003.6,0.90184,0.3394,0.3394,10,10,0.331,0.3601,0.3388,0.4575,0.4743,preassigned,
+yi-128-ip,base,0.9,ivf,,3.00,1.0,55,0.90184,23003.6,0.90184,0.3433,0.3433,10,10,0.3372,0.3693,0.3474,0.4698,0.4743,search,
+yi-128-ip,base,0.9,soar,lam=1.5,3.00,2.0,29,0.90027,23755.4,0.90027,0.3443,0.3443,10,10,0.3389,0.3626,0.3402,0.4861,0.3914,search,
+yi-128-ip,base,0.9,closure,eps=0.005,3.00,1.0314,53,0.90066,22847.7,0.90066,0.335,0.335,10,10,0.3299,0.3625,0.3362,0.4602,0.4995,search,
+yi-128-ip,base,0.9,spann,eps=0.02,3.00,1.005,54,0.90028,22673.0,0.90028,0.3433,0.3433,10,10,0.3371,0.365,0.3466,0.4697,0.4201,search,
+yi-128-ip,base,0.9,rairs,strict=False,3.00,1.3063,43,0.90202,23194.5,0.90202,0.3477,0.3477,10,10,0.3362,0.3646,0.346,0.5011,0.4211,search,
+yi-128-ip,base,0.9,query-aware,ell_train=4 copies=172815,2.00,1.92,8,0.90204,4427.3,0.90204,0.0805,0.0805,7,10,0.0786,0.0817,0.0776,0.1306,0.1257,search,
+yi-128-ip,base,0.9,query-aware,ell_train=4 copies=323089,3.00,2.72,5,0.90141,3638.8,0.90141,0.0709,0.0713,6,10,0.0693,0.0738,0.068,0.1239,0.1063,search,
+yi-128-ip,base,0.95,hybrid,mass=plain R=7799,3.00,1.0,12,0.95022,11727.0,0.95022,0.1521,0.1523,6,10,0.1476,0.1617,0.15,0.2083,,preassigned,plain
+yi-128-ip,base,0.95,hybrid,mass=residual1 R=6562,3.00,1.0,12,0.95009,10694.4,0.95009,0.1385,0.1398,8,10,0.1328,0.143,0.1357,0.19,,preassigned,residual1
+yi-128-ip,base,0.95,hybrid,mass=residual2 R=5946,3.00,1.0,12,0.95056,10184.0,0.95056,0.1367,0.1378,8,10,0.1338,0.1416,0.1341,0.1908,,preassigned,residual2
+yi-128-ip,base,0.95,hybrid,mass=residual4 R=6094,3.00,1.0,10,0.95017,9649.2,0.95017,0.1301,0.1289,6,10,0.1225,0.1384,0.1269,0.1787,,preassigned,residual4
+yi-128-ip,base,0.95,hybrid,mass=None R=0,3.00,1.0,99,0.95053,42806.2,0.95053,0.6484,0.6484,10,10,0.6281,0.6651,0.6457,0.8437,0.7585,preassigned,
+yi-128-ip,base,0.95,ivf,,3.00,1.0,99,0.95053,42806.2,0.95053,0.6605,0.6605,10,10,0.6297,0.6802,0.6541,0.8667,0.7585,search,
+yi-128-ip,base,0.95,soar,lam=1.5,3.00,2.0,54,0.95063,45570.1,0.95063,0.6785,0.6785,10,10,0.6561,0.6902,0.6744,0.8997,0.69,search,
+yi-128-ip,base,0.95,closure,eps=0.005,3.00,1.0314,96,0.95027,42829.1,0.95027,0.6428,0.6428,10,10,0.6196,0.6661,0.6372,0.8403,0.6482,search,
+yi-128-ip,base,0.95,spann,eps=0.05,3.00,1.0136,97,0.95037,42407.9,0.95037,0.663,0.663,10,10,0.6245,0.6767,0.6544,0.8587,1.1491,search,
+yi-128-ip,base,0.95,rairs,strict=False,3.00,1.3063,79,0.95039,44536.5,0.95039,0.6847,0.6847,10,10,0.6473,0.7019,0.6761,0.8849,0.7567,search,
+yi-128-ip,base,0.95,query-aware,ell_train=4 copies=176572,2.00,1.94,13,0.95047,7723.1,0.95047,0.1322,0.1322,8,10,0.1292,0.1392,0.1298,0.2094,,search,
+yi-128-ip,base,0.95,query-aware,ell_train=4 copies=364415,3.00,2.94,7,0.95017,6034.0,0.95017,0.1082,0.1105,5,10,0.1052,0.1135,0.1044,0.1825,0.1964,search,
